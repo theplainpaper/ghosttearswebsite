@@ -1,0 +1,15 @@
+- Setting theme
+- Add loader
+- Add navbar
+- Add Hero
+- Add Scope
+- Add Gameplay
+- Add FAQ
+- Add Waitlist
+    - Add waitlist Page
+    - Connect to Formpree
+- Add Contact us
+    - Connect contact us to Formpree
+- Add footer
+
+(New additions will be added as time goes by)

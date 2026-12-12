@@ -1,0 +1,122 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  font-family: var(--font);
+  color: var(--ink);
+}
+
+/* ---------- Header / layout ---------- */
+.site-header {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem 0;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-gap);
+}
+
+/* ---------- Logo circle (blank) ---------- */
+.logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--nav-height);
+  height: var(--nav-height);
+  border-radius: 50%;
+  background: var(--logo-bg);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.logo img { width: 60%; height: 60%; object-fit: contain; }
+.logo:hover { transform: scale(1.06); }
+
+/* ---------- Pill ---------- */
+.nav-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--nav-height);
+  border-radius: 999px;
+  background: var(--pill-bg);
+}
+
+.nav-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-links li { display: flex; }
+
+.nav-link,
+.nav-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 1.9rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.nav-link { color: var(--ink); }
+
+/* Sliding highlight behind the links (positioned by script.js) */
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--pill-active);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+/* Waitlist button */
+.nav-cta {
+  position: relative;
+  z-index: 1;
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  padding: 0 1.9rem;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.nav-cta:hover { filter: brightness(1.12); }
+.nav-cta:active { transform: scale(0.97); }
+
+/* Keyboard focus */
+.nav-link:focus-visible,
+.nav-cta:focus-visible,
+.logo:focus-visible {
+  outline: 3px solid var(--cta-bg);
+  outline-offset: 3px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 520px) {
+  :root { --nav-height: 44px; --nav-gap: 8px; }
+  .site-header { padding-top: 1.25rem; }
+  .nav-link, .nav-cta { padding: 0 0.85rem; font-size: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-indicator, .logo, .nav-cta { transition: none; }
+}

@@ -13,3 +13,6 @@
 - Add footer
 
 (New additions will be added as time goes by)
+
+-- Errors
+- Font doesn't seem to be implentmented

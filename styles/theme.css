@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light; /* always light, whatever the browser theme */
   --paper: #f6f4f1;
   --logo-bg: #e5dfa9;
   --pill-bg: #e6dea6;
@@ -7,6 +8,13 @@
   --cta-text: #f6e9c8;
   --ink: #111;
 
+  /* Sketchbook drawings */
+  --sheet: #fffdf7;
+  --wash-blue: #cfe3f5;
+  --wash-yellow: #e5dfa9;
+  --red: #c0392b;
+  --wash-red: #f4cdc7;
+
   --nav-height: 40px;
   --nav-gap: 10px;
   --font: "MyFont", system-ui, sans-serif;
@@ -14,8 +22,8 @@
 
 @font-face {
   font-family: "MyFont";
-  src: url("fonts/PlaywriteDEGrund[wght].woff2") format("woff2");
-  font-weight: 700;
+  src: url("../fonts/PlaywriteDEGrund%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 400; /* this variable font only goes up to 400 */
   font-style: normal;
   font-display: swap;
 }

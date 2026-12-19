@@ -2,20 +2,36 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+html {
+  color-scheme: light;
+  background: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 body {
   margin: 0;
   min-height: 100vh;
   background: var(--paper);
   font-family: var(--font);
   color: var(--ink);
+  font-synthesis: none; /* no fake bold on the pencil font */
 }
 
 /* ---------- Header / layout ---------- */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
   justify-content: center;
-  padding: 2.5rem 1rem 0;
+  padding: 1.5rem 1rem 1.25rem;
+  background: linear-gradient(to bottom, var(--paper) 55%, transparent);
+  pointer-events: none; /* clicks pass through the empty header area */
 }
+.navbar { pointer-events: auto; }
 
 .navbar {
   display: flex;
@@ -23,7 +39,7 @@ body {
   gap: var(--nav-gap);
 }
 
-/* ---------- Logo circle (blank) ---------- */
+/*Logo circle (blank)*/
 .logo {
   flex: none;
   display: grid;
@@ -38,7 +54,7 @@ body {
 .logo img { width: 60%; height: 60%; object-fit: contain; }
 .logo:hover { transform: scale(1.06); }
 
-/* ---------- Pill ---------- */
+/*Pill*/
 .nav-pill {
   position: relative;
   display: flex;
@@ -66,7 +82,7 @@ body {
   justify-content: center;
   height: 100%;
   padding: 0 1.9rem;
-  font-weight: 700;
+  font-weight: 400;
   font-size: 1.0rem;
   letter-spacing: 0.01em;
   text-decoration: none;
@@ -108,15 +124,4 @@ body {
 .logo:focus-visible {
   outline: 3px solid var(--cta-bg);
   outline-offset: 3px;
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 520px) {
-  :root { --nav-height: 44px; --nav-gap: 8px; }
-  .site-header { padding-top: 1.25rem; }
-  .nav-link, .nav-cta { padding: 0 0.85rem; font-size: 0.85rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-indicator, .logo, .nav-cta { transition: none; }
 }

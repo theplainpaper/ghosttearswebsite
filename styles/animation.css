@@ -1,0 +1,194 @@
+/* =========================================================
+   Sketchbook scroller
+   Each section is a page. Drawings trace themselves in as you
+   scroll (see script/main.js), then fill with colour.
+   ========================================================= */
+
+/* ---------- Pages ---------- */
+.page {
+  position: relative;
+  padding: clamp(3.5rem, 9vh, 6.5rem) 1.25rem;
+  scroll-margin-top: 3rem;
+}
+.page + .page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(90%, 1040px);
+  transform: translateX(-50%);
+  border-top: 2px dashed rgba(17, 17, 17, 0.14);
+}
+.page-inner { max-width: 1040px; margin: 0 auto; }
+
+.page-label {
+  margin: 0 0 0.9rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cta-bg);
+}
+.page-title {
+  margin: 0 0 1.75rem;
+  max-width: 18ch;
+  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--cta-bg);
+}
+.lead { margin: 0 0 2rem; max-width: 34rem; font-size: 1rem; line-height: 1.9; }
+
+/* Highlighter pen behind key words */
+.mark {
+  background: linear-gradient(transparent 58%, var(--pill-active) 58% 92%, transparent 92%) no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.9s ease 0.35s;
+}
+.is-in .mark { background-size: 100% 100%; }
+
+/* ---------- Text reveal ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--d, 0s);
+}
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- Scope ---------- */
+.scope-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: center;
+}
+.scope-art { width: min(100%, 290px); margin: 0 auto; }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; }
+.notes li { padding-left: 1.6rem; position: relative; }
+.notes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 55% 45% 50% 50% / 50% 55% 45% 50%;
+  background: var(--pill-bg);
+}
+.notes h3, .panel h3 { margin: 0 0 0.35rem; font-size: 1.05rem; font-weight: 400; }
+.notes p, .panel p { margin: 0; font-size: 0.9rem; line-height: 1.8; }
+
+/* ---------- Gameplay ---------- */
+.gameplay-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.panel {
+  padding: 1.25rem 1.25rem 1.5rem;
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 18px 6px 20px 8px / 8px 20px 6px 18px;
+  box-shadow: 4px 5px 0 rgba(17, 17, 17, 0.12);
+}
+.panel:nth-child(odd) { rotate: -0.6deg; }
+.panel:nth-child(even) { rotate: 0.6deg; }
+.panel-art { width: min(100%, 300px); margin: 0 auto 1rem; }
+
+/* ---------- FAQ ---------- */
+.faq-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; }
+.faq-art { width: 90px; flex: none; }
+.faq { display: grid; gap: 0.9rem; max-width: 720px; }
+.faq details {
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 14px 5px 16px 6px / 6px 16px 5px 14px;
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.95rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; color: var(--cta-bg); }
+.faq details[open] summary::after { content: "\2013"; }
+.faq details p { margin: 0; padding: 0 1.25rem 1.1rem; font-size: 0.9rem; line-height: 1.8; }
+.faq summary:focus-visible { outline: 3px solid var(--cta-bg); outline-offset: 2px; border-radius: 10px; }
+
+/* ---------- Waitlist ---------- */
+.page-last { padding-bottom: clamp(5rem, 14vh, 9rem); }
+.waitlist-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.waitlist-inner .page-title { max-width: none; }
+.waitlist-inner .lead { margin-bottom: 1.5rem; }
+.waitlist-art { width: min(100%, 300px); margin-bottom: 1rem; }
+.waitlist-form { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; width: 100%; }
+.waitlist-form input {
+  flex: 1 1 14rem;
+  max-width: 20rem;
+  padding: 0.85rem 1.2rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+.waitlist-form button {
+  padding: 0.85rem 1.7rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--cta-text);
+  background: var(--cta-bg);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.waitlist-form button:hover { filter: brightness(1.12); }
+.waitlist-form button:active { transform: scale(0.97); }
+.waitlist-form input:focus-visible,
+.waitlist-form button:focus-visible { outline: 3px solid var(--cta-bg); outline-offset: 3px; }
+.form-note { min-height: 1.5em; margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--cta-bg); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- The drawings ---------- */
+.sketch { display: block; width: 100%; height: auto; overflow: visible; filter: url(#pencil); }
+
+.sketch path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sketch text {
+  fill: var(--ink);
+  stroke: none;
+  text-anchor: middle;
+  font-family: var(--font);
+  font-weight: 400;
+}
+
+/* Colour washes (a shape with .fill gets colour once it is drawn) */
+.sketch .fill { fill: var(--sheet); }
+.sketch .blue { fill: var(--wash-blue); }
+.sketch .yellow { fill: var(--wash-yellow); }
+.sketch .redwash { fill: var(--wash-red); }
+.sketch .ink { fill: var(--ink); }
+.sketch path.red { stroke: var(--red); }
+.sketch text.red { fill: var(--red); }
+
+/* Start hidden only when JS is running, so the page still works without it */
+.js .sketch .draw { stroke-dasharray: 1; stroke-dashoffset: 1; stroke-opacity: 0; }
+.js .sketch .fill,
+.js .sketch .lbl { fill-opacity: 0; }
+
+/* Reduced motion: show everything, no movement */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .mark { background-size: 100% 100%; transition: none; }
+}

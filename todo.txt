@@ -1,18 +1,17 @@
 - Setting theme
 - Add loader
-- Add navbar
+(Finished)- Add navbar
 - Add Hero
-- Add Scope
-- Add Gameplay
-- Add FAQ
-- Add Waitlist
-    - Add waitlist Page
-    - Connect to Formpree
-- Add Contact us
-    - Connect contact us to Formpree
+- Add Scope (first draft)
+- Add Gameplay (first draft)
+- Add FAQ (first draft)
+- Add Waitlist page (first draft)
+- Connect Waitlist to Formspree
+- Add Contact us (+ Formspree)
 - Add footer
 
-(New additions will be added as time goes by)
+(Add new items as they come up)
 
--- Errors
-- Font doesn't seem to be implentmented
+Notes
+- Section text is placeholder, edit freely
+- Hero is still empty

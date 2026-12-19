@@ -15,3 +15,25 @@
 Notes
 - Section text is placeholder, edit freely
 - Hero is still empty
+
+
+# The waitlist is a a seperate page from the main page
+-Clicking the navbar Waitlist sends you to the waitlist page.
+-There will still be a waitlist section in the main page though,
+it should have a bold let's play statement and a waitlist link button,
+it should also have a first 100 people benefits.
+
+# Waitlist page
+It should be a progression from (there should also be a progrssive bar on top)
+-Name (Required)
+-Email Address (Required)
+-Age (Required)
+-Have you played before
+(Sumbit)
+
+
+# Remove the page 1 -4 on top of the sections.
+
+# FAQ Section
+The question should have the questions on horizontal pieces of paper on the right.
+When the user scrolls down the one on top moves to the back like looking through mail till the last one.

@@ -3,14 +3,24 @@
   .scope-grid { grid-template-columns: 1fr; gap: 2rem; }
   .gameplay-grid { grid-template-columns: 1fr; }
   .page-title { max-width: none; }
+  .faq-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .faq-intro .page-title { max-width: none; margin-bottom: 0.75rem; font-size: clamp(1.6rem, 6vw, 2.2rem); }
+  .faq-art { display: none; }
+  .mail-stack { justify-self: center; }
+  .faq-stack .faq-sticky { align-items: flex-start; padding-top: 5rem; }
+  .faq-stack .mail-stack { height: 280px; }
 }
 
 @media (max-width: 520px) {
   :root { --nav-height: 44px; --nav-gap: 8px; }
   .site-header { padding-top: 1.25rem; }
   .page { padding-left: 1rem; padding-right: 1rem; }
-  .faq-art { width: 64px; }
-  .waitlist-form input, .waitlist-form button { width: 100%; max-width: none; }
+  .hero-art { height: 215px; }
+  .hero-art .sketch { width: 140px; }
+  .hero-actions .btn { width: 100%; }
+  .waitlist-inner .btn { width: 100%; }
+  .wl-card { padding: 1.5rem 1.25rem; }
+  .wl-actions .btn { flex: 1; padding-left: 1rem; padding-right: 1rem; }
   .nav-link, .nav-cta { padding: 0 0.85rem; font-size: 0.85rem; }
 }
 

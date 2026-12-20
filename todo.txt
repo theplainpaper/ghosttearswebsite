@@ -12,28 +12,27 @@
 
 (Add new items as they come up)
 
-Notes
-- Section text is placeholder, edit freely
-- Hero is still empty
 
+#Mouse
+- Let's change the mouse into a pencil icon
+- Let the mouse tril be pencil marks
 
-# The waitlist is a a seperate page from the main page
--Clicking the navbar Waitlist sends you to the waitlist page.
--There will still be a waitlist section in the main page though,
-it should have a bold let's play statement and a waitlist link button,
-it should also have a first 100 people benefits.
+#Look at these websites and tell me if there is anything I can take from them to add to the site.
+- https://virl-ten.vercel.app/ (A waitlist I built with a friend a while back)
+- https://www.clay.com/gtm-engineering?ref=landing.love (A website I find a bit nice)
+- https://nvg8.io/ (But its down but there do have videos of the website on https://www.landing.love/sites/nvg8/)
+- https://www.coda.co/?utm_source=uiuxshowcase&utm_medium=referral
 
-# Waitlist page
-It should be a progression from (there should also be a progrssive bar on top)
--Name (Required)
--Email Address (Required)
--Age (Required)
--Have you played before
-(Sumbit)
-
-
-# Remove the page 1 -4 on top of the sections.
-
-# FAQ Section
-The question should have the questions on horizontal pieces of paper on the right.
-When the user scrolls down the one on top moves to the back like looking through mail till the last one.
+#Ideas to add (from the reference sites)
+(Clay)
+- Loader text lines next to the ghost drawing ("sharpening pencils...") + [ 0% ] counter (Finished)
+- "Built by" / playtesters strip with taped, torn-paper cards (and a sheet / cutting-mat texture)
+(VIRL)
+- Short problem beat before Scope: "the last letter is the scariest"
+- Founding player badge card (first 100) that you can peel or flip
+- Longer FAQ: is it free? who is it for? do I need friends to play? ads / in-app purchases?
+- Footer social links (Instagram, TikTok, Discord)
+(NVG8)
+- Each section gets its own paper-wash colour (type stays the same)
+- Hero letter tiles (G H O S T) rise, swap places and drop out in a loop, like they're being played (Finished)
+- FAQ: keep the stacked papers (not switching to a chat thread)

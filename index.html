@@ -4,7 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
-    <script>document.documentElement.classList.add("js");</script>
+    <script>
+        (function () {
+            var r = document.documentElement;
+            r.classList.add("js");
+            try {
+                // loader plays once per visit, and not at all with reduced motion
+                if (sessionStorage.getItem("gt-loaded") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    r.classList.add("no-loader");
+                    return;
+                }
+            } catch (e) {}
+            r.classList.add("loading");
+            setTimeout(function () { r.classList.remove("loading"); }, 5000); // safety
+        })();
+    </script>
     <title>Ghosttears</title>
     <link rel="stylesheet" href="styles/theme.css">
     <link rel="stylesheet" href="styles/main.css">
@@ -13,6 +27,22 @@
 </head>
 <body>
     <!--Loader-->
+    <div id="loader" class="loader" aria-hidden="true">
+        <div class="loader-inner">
+            <svg class="sketch auto" viewBox="40 14 120 160" style="--tf:1.3s" focusable="false">
+                <path class="draw fill" style="--t:0s" d="M50 160 L50 84 C50 46 75 24 100 24 C125 24 150 46 150 84 L150 160 L132 144 L116 160 L100 144 L84 160 L68 144 Z" pathLength="1"/>
+                <path class="draw fill blue" style="--t:0.7s" d="M82 94 C86 100 87 103 82 107 C77 103 78 100 82 94Z" pathLength="1"/>
+                <path class="draw" style="--t:0.9s" d="M92 114 Q100 106 108 114" pathLength="1"/>
+                <circle class="fill ink" cx="82" cy="82" r="6"/>
+                <circle class="fill ink" cx="118" cy="82" r="6"/>
+            </svg>
+            <p class="loader-word">Ghosttears</p>
+            <ul class="loader-log" aria-hidden="true">
+                <li style="--l:0.15s"><span>sharpening pencils&hellip;</span></li>
+            </ul>
+            <p class="loader-pct" aria-hidden="true">[ <span id="loader-pct">0</span>% ]</p>
+        </div>
+    </div>
     <!--Navbar-->
     <header class="site-header">
         <nav class="navbar" aria-label="Main">
@@ -22,16 +52,40 @@
             <span class="nav-indicator" aria-hidden="true"></span>
 
             <ul class="nav-links">
-            <li><a href="#scope" class="nav-link is-active" aria-current="page">Scope</a></li>
+            <li><a href="#scope" class="nav-link">Scope</a></li>
             <li><a href="#gameplay" class="nav-link">Gameplay</a></li>
             <li><a href="#faq" class="nav-link">FAQ</a></li>
             </ul>
-            <a href="#waitlist" class="nav-cta">Waitlist</a>
+            <a href="templates/waitlist.html" class="nav-cta">Waitlist</a>
         </div>
         </nav>
     </header>
     <!--Hero-->
     <section id="hero">
+      <div class="hero-inner">
+        <div class="hero-art hero-item" style="--i:0">
+          <span class="tile" style="--r:-10deg;--d:0s;left:6%;top:6%" aria-hidden="true">G</span>
+          <span class="tile" style="--r:8deg;--d:0.8s;right:6%;top:2%" aria-hidden="true">H</span>
+          <span class="tile" style="--r:6deg;--d:1.6s;left:-2%;top:52%" aria-hidden="true">O</span>
+          <span class="tile" style="--r:-7deg;--d:2.4s;right:-2%;top:50%" aria-hidden="true">S</span>
+          <span class="tile" style="--r:12deg;--d:3.2s;left:14%;bottom:0" aria-hidden="true">T</span>
+          <svg id="hero-ghost" class="sketch still" viewBox="40 14 120 160" aria-hidden="true" focusable="false">
+            <path class="draw fill" d="M50 160 L50 84 C50 46 75 24 100 24 C125 24 150 46 150 84 L150 160 L132 144 L116 160 L100 144 L84 160 L68 144 Z" pathLength="1"/>
+            <g id="hero-eyes" class="eyes">
+              <circle class="fill ink" cx="82" cy="82" r="6"/>
+              <circle class="fill ink" cx="118" cy="82" r="6"/>
+            </g>
+            <path class="draw" d="M92 114 Q100 106 108 114" pathLength="1"/>
+            <path class="tear" d="M82 94 C86 100 87 103 82 107 C77 103 78 100 82 94Z"/>
+          </svg>
+        </div>
+        <h1 class="hero-title hero-item" style="--i:1">Ghosttears</h1>
+        <p class="hero-tag hero-item" style="--i:2">The word game where the last letter costs you a tear.</p>
+        <div class="hero-actions hero-item" style="--i:3">
+          <a class="btn" href="templates/waitlist.html">Join the waitlist</a>
+          <a class="btn btn-quiet" href="#scope">How it works</a>
+        </div>
+      </div>
     </section>
 
     <!--Pencil filter (gives the drawings a hand-drawn wobble)-->
@@ -46,7 +100,6 @@
     <!--Scope-->
     <section id="scope" class="page">
       <div class="page-inner">
-        <p class="page-label reveal">Page 1 &middot; Scope</p>
         <h2 class="page-title reveal">Add a letter. <span class="mark">Don&rsquo;t finish the word.</span></h2>
         <div class="scope-grid">
           <div class="scope-text">
@@ -67,10 +120,20 @@
             </ul>
           </div>
           <div class="scope-art">
+            <p class="tear-count" id="tear-count" aria-hidden="true">10 tears left</p>
         <svg class="sketch" viewBox="0 0 260 380" aria-hidden="true" focusable="false">
           <path class="draw fill" d="M52 14 H208 Q236 14 236 42 V338 Q236 366 208 366 H52 Q24 366 24 338 V42 Q24 14 52 14Z" pathLength="1"/>
           <path class="draw" d="M104 32 H156" pathLength="1"/>
-          <path class="draw fill blue" d="M60.0 55 C64.0 60.0 66.0 64.0 60.0 69 C54.0 64.0 56.0 60.0 60.0 55Z M75.5 55 C79.5 60.0 81.5 64.0 75.5 69 C69.5 64.0 71.5 60.0 75.5 55Z M91.0 55 C95.0 60.0 97.0 64.0 91.0 69 C85.0 64.0 87.0 60.0 91.0 55Z M106.5 55 C110.5 60.0 112.5 64.0 106.5 69 C100.5 64.0 102.5 60.0 106.5 55Z M122.0 55 C126.0 60.0 128.0 64.0 122.0 69 C116.0 64.0 118.0 60.0 122.0 55Z M137.5 55 C141.5 60.0 143.5 64.0 137.5 69 C131.5 64.0 133.5 60.0 137.5 55Z M153.0 55 C157.0 60.0 159.0 64.0 153.0 69 C147.0 64.0 149.0 60.0 153.0 55Z M168.5 55 C172.5 60.0 174.5 64.0 168.5 69 C162.5 64.0 164.5 60.0 168.5 55Z M184.0 55 C188.0 60.0 190.0 64.0 184.0 69 C178.0 64.0 180.0 60.0 184.0 55Z M199.5 55 C203.5 60.0 205.5 64.0 199.5 69 C193.5 64.0 195.5 60.0 199.5 55Z" pathLength="1"/>
+          <path class="draw fill blue tear-n" d="M60.0 55 C64.0 60.0 66.0 64.0 60.0 69 C54.0 64.0 56.0 60.0 60.0 55Z" pathLength="1"/>
+          <path class="draw fill blue tear-n" d="M75.5 55 C79.5 60.0 81.5 64.0 75.5 69 C69.5 64.0 71.5 60.0 75.5 55Z" pathLength="1"/>
+          <path class="draw fill blue tear-n" d="M91.0 55 C95.0 60.0 97.0 64.0 91.0 69 C85.0 64.0 87.0 60.0 91.0 55Z" pathLength="1"/>
+          <path class="draw fill blue tear-n" d="M106.5 55 C110.5 60.0 112.5 64.0 106.5 69 C100.5 64.0 102.5 60.0 106.5 55Z" pathLength="1"/>
+          <path class="draw fill blue tear-n" d="M122.0 55 C126.0 60.0 128.0 64.0 122.0 69 C116.0 64.0 118.0 60.0 122.0 55Z" pathLength="1"/>
+          <path class="draw fill blue tear-n" d="M137.5 55 C141.5 60.0 143.5 64.0 137.5 69 C131.5 64.0 133.5 60.0 137.5 55Z" pathLength="1"/>
+          <path class="draw fill blue tear-n" d="M153.0 55 C157.0 60.0 159.0 64.0 153.0 69 C147.0 64.0 149.0 60.0 153.0 55Z" pathLength="1"/>
+          <path class="draw fill blue tear-n" d="M168.5 55 C172.5 60.0 174.5 64.0 168.5 69 C162.5 64.0 164.5 60.0 168.5 55Z" pathLength="1"/>
+          <path class="draw fill blue tear-n" d="M184.0 55 C188.0 60.0 190.0 64.0 184.0 69 C178.0 64.0 180.0 60.0 184.0 55Z" pathLength="1"/>
+          <path class="draw fill blue tear-n" d="M199.5 55 C203.5 60.0 205.5 64.0 199.5 69 C193.5 64.0 195.5 60.0 199.5 55Z" pathLength="1"/>
           <g transform="translate(30 70)">
           <path class="draw fill" d="M50 160 L50 84 C50 46 75 24 100 24 C125 24 150 46 150 84 L150 160 L132 144 L116 160 L100 144 L84 160 L68 144 Z" pathLength="1"/>
           <path class="draw fill blue" d="M82 94 C86 100 87 103 82 107 C77 103 78 100 82 94Z" pathLength="1"/>
@@ -95,7 +158,6 @@
     <!--Gameplay-->
     <section id="gameplay" class="page">
       <div class="page-inner">
-        <p class="page-label reveal">Page 2 &middot; Gameplay</p>
         <h2 class="page-title reveal">How a round <span class="mark">goes</span></h2>
         <div class="gameplay-grid">
           <article class="panel">
@@ -105,7 +167,7 @@
           <path class="draw fill" d="M144 26 H204 Q222 26 222 44 V44 Q222 62 204 62 H144 Q126 62 126 44 V44 Q126 26 144 26Z" pathLength="1"/>
           <text class="lbl" x="66" y="49" font-size="13">Animals</text>
           <text class="lbl" x="174" y="49" font-size="13">Food</text>
-          <path class="draw" d="M8 44 C6 14 126 12 122 46 C118 76 12 80 8 44" pathLength="1"/>
+          <path class="draw pulse" d="M8 44 C6 14 126 12 122 46 C118 76 12 80 8 44" pathLength="1"/>
           <path class="draw" d="M66 128 C56 110 60 96 66 84 M56 92 L66 82 L76 90" pathLength="1"/>
           <text class="lbl" x="66" y="152" font-size="12">pick one</text>
         </svg>
@@ -123,7 +185,7 @@
           <text class="lbl" x="120" y="78" font-size="20">O</text>
           <text class="lbl" x="162" y="78" font-size="20">S</text>
           <text class="lbl" x="204" y="78" font-size="20">?</text>
-          <path class="draw" d="M204 134 V104 M196 112 L204 102 L212 112" pathLength="1"/>
+          <path class="draw bounce" d="M204 134 V104 M196 112 L204 102 L212 112" pathLength="1"/>
           <text class="lbl" x="196" y="156" font-size="12">your turn</text>
         </svg>
             </div>
@@ -136,7 +198,7 @@
           <path class="draw red" d="M120 14 V34 M84 24 L94 40 M156 24 L146 40" pathLength="1"/>
           <g transform="rotate(-8 120 90)">
             <path class="draw fill redwash red" d="M40 62 H200 Q210 62 210 72 V108 Q210 118 200 118 H40 Q30 118 30 108 V72 Q30 62 40 62Z" pathLength="1"/>
-            <text class="lbl red" x="120" y="98" font-size="21">OBJECTION</text>
+            <text class="lbl red slam" x="120" y="98" font-size="21">OBJECTION</text>
           </g>
           <path class="draw red" d="M34 146 Q80 134 120 146 T206 144" pathLength="1"/>
         </svg>
@@ -152,7 +214,7 @@
           <path class="draw" d="M98 130 Q110 120 122 130" pathLength="1"/>
           <circle class="fill ink" cx="97" cy="108" r="5"/>
           <circle class="fill ink" cx="123" cy="108" r="5"/>
-          <text class="lbl red" x="196" y="96" font-size="24">-1</text>
+          <text class="lbl red pop" x="196" y="96" font-size="24">-1</text>
           <text class="lbl" x="196" y="122" font-size="11">tear</text>
         </svg>
             </div>
@@ -164,35 +226,47 @@
     </section>
 
     <!--FAQ-->
-    <section id="faq" class="page">
-      <div class="page-inner">
-        <p class="page-label reveal">Page 3 &middot; FAQ</p>
-        <div class="faq-head">
-          <h2 class="page-title reveal">Things people <span class="mark">ask</span></h2>
-          <div class="faq-art">
+    <section id="faq" class="page faq-page">
+      <div class="faq-scroll" id="faq-scroll">
+        <div class="faq-sticky">
+          <div class="faq-grid">
+            <div class="faq-intro">
+              <h2 class="page-title reveal">Things people <span class="mark">ask</span></h2>
+              <div class="faq-art">
         <svg class="sketch" viewBox="0 0 120 160" aria-hidden="true" focusable="false">
           <path class="draw" d="M28 52 C26 12 94 10 92 50 C90 78 60 80 60 104" pathLength="1"/>
           <path class="draw fill ink" d="M60 122 a7 7 0 1 0 0.01 0Z" pathLength="1"/>
         </svg>
-          </div>
-        </div>
-        <div class="faq">
-          <details class="reveal">
-            <summary>What can I play it on?</summary>
+              </div>
+              <p class="faq-hint"><span id="faq-count">1 / 6</span> &middot; scroll to flip through</p>
+            </div>
+            <div class="mail-stack" id="mail-stack">
+          <article class="mail">
+            <h3>What can I play it on?</h3>
             <p>Ghosttears is being built for Android and iOS.</p>
-          </details>
-          <details class="reveal">
-            <summary>Do I need an internet connection?</summary>
+          </article>
+          <article class="mail">
+            <h3>Do I need an internet connection?</h3>
             <p>No. The first version works offline with a built-in dictionary.</p>
-          </details>
-          <details class="reveal">
-            <summary>How many people can play?</summary>
+          </article>
+          <article class="mail">
+            <h3>How many people can play?</h3>
             <p>Two to five players, sharing one phone.</p>
-          </details>
-          <details class="reveal">
-            <summary>When does it launch?</summary>
-            <p>There&rsquo;s no date yet. Join the waitlist to be first to know.</p>
-          </details>
+          </article>
+          <article class="mail">
+            <h3>How do I win?</h3>
+            <p>Be the last player who still has tears. Everyone starts with ten.</p>
+          </article>
+          <article class="mail">
+            <h3>Can I play with a timer?</h3>
+            <p>Yes. Play relaxed, or time every letter, or the whole game.</p>
+          </article>
+          <article class="mail">
+            <h3>When does it launch?</h3>
+            <p>There&rsquo;s no date yet. <a href="templates/waitlist.html">Join the waitlist</a> to be first to know.</p>
+          </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -200,7 +274,6 @@
     <!--Waitlist-->
     <section id="waitlist" class="page page-last">
       <div class="page-inner waitlist-inner">
-        <p class="page-label reveal">Page 4 &middot; Waitlist</p>
         <div class="waitlist-art">
         <svg class="sketch" viewBox="0 0 300 200" aria-hidden="true" focusable="false">
           <g transform="translate(20 20)">
@@ -211,18 +284,23 @@
           <circle class="fill ink" cx="118" cy="82" r="6"/>
         </g>
           <path class="draw fill" d="M190 40 H282 Q294 40 294 52 V88 Q294 100 282 100 H190 Q178 100 178 88 V80 L172 72 L178 64 V52 Q178 40 190 40Z" pathLength="1"/>
-          <text class="lbl" x="236" y="78" font-size="22">boo!</text>
+          <text class="lbl" x="236" y="78" font-size="22">play?</text>
         </svg>
         </div>
-        <h2 class="page-title reveal">Get <span class="mark">haunted</span> first</h2>
-        <p class="lead reveal">Join the waitlist and be the first to play Ghosttears.</p>
-        <!-- TODO: connect this form to Formspree -->
-        <form class="waitlist-form reveal" id="waitlist-form" novalidate>
-          <label class="sr-only" for="email">Email address</label>
-          <input id="email" name="email" type="email" placeholder="you@email.com" required autocomplete="email">
-          <button type="submit">Join waitlist</button>
-        </form>
-        <p class="form-note" id="form-note" role="status"></p>
+        <h2 class="lets-play reveal">Let&rsquo;s <span class="mark">play.</span></h2>
+        <p class="lead reveal">Join the waitlist and be first through the door.</p>
+        <div class="reveal">
+          <a class="btn" href="templates/waitlist.html">Join the waitlist</a>
+        </div>
+        <div class="perks reveal">
+          <span class="badge100" aria-hidden="true">100</span>
+          <h3>First 100 players get</h3>
+          <ul>
+            <li>Early access before everyone else</li>
+            <li>A founding-player badge</li>
+            <li>A say in what we build next</li>
+          </ul>
+        </div>
       </div>
     </section>
     </main>

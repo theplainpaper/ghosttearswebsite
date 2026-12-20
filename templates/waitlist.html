@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <script>document.documentElement.classList.add("js");</script>
+    <title>Join the waitlist | Ghosttears</title>
+    <link rel="stylesheet" href="../styles/theme.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/animation.css">
+    <link rel="stylesheet" href="../styles/waitlist.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+</head>
+<body class="waitlist-page">
+    <!--Progress bar-->
+    <div class="progress" role="progressbar" aria-label="Waitlist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="progress-fill"></span>
+        <span class="progress-ghost" id="progress-ghost" aria-hidden="true">
+            <svg viewBox="40 14 120 160" width="22" height="29" focusable="false">
+                <path d="M50 160 L50 84 C50 46 75 24 100 24 C125 24 150 46 150 84 L150 160 L132 144 L116 160 L100 144 L84 160 L68 144 Z" fill="#fffdf7" stroke="#111" stroke-width="8" stroke-linejoin="round"/>
+                <circle cx="82" cy="84" r="9" fill="#111"/><circle cx="118" cy="84" r="9" fill="#111"/>
+            </svg>
+        </span>
+    </div>
+
+    <!--Navbar-->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main">
+        <!-- <img src="logo.png" alt="Logo"> -->
+        <a class="logo" href="../index.html" aria-label="Home"></a>
+        <div class="nav-pill">
+            <span class="nav-indicator" aria-hidden="true"></span>
+
+            <ul class="nav-links">
+            <li><a href="../index.html#scope" class="nav-link">Scope</a></li>
+            <li><a href="../index.html#gameplay" class="nav-link">Gameplay</a></li>
+            <li><a href="../index.html#faq" class="nav-link">FAQ</a></li>
+            </ul>
+            <a href="waitlist.html" class="nav-cta" aria-current="page">Waitlist</a>
+        </div>
+        </nav>
+    </header>
+
+    <!--Pencil filter (gives the drawings a hand-drawn wobble)-->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </svg>
+
+    <main class="wl">
+      <div class="wl-wrap">
+        <h1 class="wl-title">Join the <span class="mark">waitlist</span></h1>
+        <p class="wl-sub">The first 100 players get early perks.</p>
+
+        <form class="wl-card" id="wl-form" novalidate>
+        <p class="wl-count" id="wl-count" aria-live="polite">Step 1 of 4</p>
+        <fieldset class="step" data-step="0">
+          <legend class="q">What&rsquo;s your name?</legend>
+          <label class="sr-only" for="wl-name">Name</label>
+          <input id="wl-name" name="name" type="text" maxlength="80" autocomplete="given-name" placeholder="Your name" required>
+          <p class="hint">Required</p>
+          <p class="step-error" role="alert"></p>
+        </fieldset>
+        <fieldset class="step" data-step="1">
+          <legend class="q">What&rsquo;s your email address?</legend>
+          <label class="sr-only" for="wl-email">Email address</label>
+          <input id="wl-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@email.com" required>
+          <p class="hint">Required. We&rsquo;ll only use it to tell you when Ghosttears is ready.</p>
+          <p class="step-error" role="alert"></p>
+        </fieldset>
+        <fieldset class="step" data-step="2">
+          <legend class="q">How old are you?</legend>
+          <label class="sr-only" for="wl-age">Age</label>
+          <input id="wl-age" name="age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="Your age" required>
+          <p class="hint">Required</p>
+          <p class="step-error" role="alert"></p>
+        </fieldset>
+        <fieldset class="step" data-step="3">
+          <legend class="q">Have you played before?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="played_before" value="Yes"><span>Yes</span></label>
+            <label class="choice"><input type="radio" name="played_before" value="No"><span>No</span></label>
+          </div>
+          <p class="hint">Optional. Ghost or Ghosttears, either counts.</p>
+          <p class="step-error" role="alert"></p>
+        </fieldset>
+        <!-- Spam trap: real people never see or fill this -->
+        <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="wl-note" id="wl-note" role="alert"></p>
+        <div class="wl-actions">
+          <button class="btn btn-quiet" type="button" id="wl-back" hidden>Back</button>
+          <button class="btn" type="submit" id="wl-next">Next</button>
+        </div>
+        <noscript><p class="wl-note">Please turn on JavaScript to join the waitlist.</p></noscript>
+        </form>
+
+        <section class="wl-done" id="wl-done" hidden aria-live="polite">
+          <div class="wl-done-art">
+        <svg class="sketch auto" viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+          <g transform="translate(20 20)">
+          <path class="draw fill" d="M50 160 L50 84 C50 46 75 24 100 24 C125 24 150 46 150 84 L150 160 L132 144 L116 160 L100 144 L84 160 L68 144 Z" pathLength="1"/>
+          <path class="draw fill blue" d="M82 94 C86 100 87 103 82 107 C77 103 78 100 82 94Z" pathLength="1"/>
+          <path class="draw" d="M92 114 Q100 106 108 114" pathLength="1"/>
+          <circle class="fill ink" cx="82" cy="82" r="6"/>
+          <circle class="fill ink" cx="118" cy="82" r="6"/>
+        </g>
+          <path class="draw fill" d="M190 40 H282 Q294 40 294 52 V88 Q294 100 282 100 H190 Q178 100 178 88 V80 L172 72 L178 64 V52 Q178 40 190 40Z" pathLength="1"/>
+          <text class="lbl" x="236" y="78" font-size="22">yay!</text>
+        </svg>
+          </div>
+          <h2>You&rsquo;re on the list, <span id="wl-done-name"></span>.</h2>
+          <p>We&rsquo;ll let you know when Ghosttears is ready to play.</p>
+          <p class="dev-note" id="wl-dev" hidden>Dev note: nothing was saved. Paste your Formspree URL into script/waitlist.js.</p>
+          <a class="btn" href="../index.html">Back to the game</a>
+        </section>
+      </div>
+    </main>
+
+    <script src="../script/main.js" defer></script>
+    <script src="../script/waitlist.js" defer></script>
+</body>
+</html>

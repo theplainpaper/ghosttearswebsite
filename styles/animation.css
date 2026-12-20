@@ -21,13 +21,6 @@
 }
 .page-inner { max-width: 1040px; margin: 0 auto; }
 
-.page-label {
-  margin: 0 0 0.9rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--cta-bg);
-}
 .page-title {
   margin: 0 0 1.75rem;
   max-width: 18ch;
@@ -92,67 +85,112 @@
 .panel:nth-child(even) { rotate: 0.6deg; }
 .panel-art { width: min(100%, 300px); margin: 0 auto 1rem; }
 
-/* ---------- FAQ ---------- */
-.faq-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; }
-.faq-art { width: 90px; flex: none; }
-.faq { display: grid; gap: 0.9rem; max-width: 720px; }
-.faq details {
-  background: var(--sheet);
+/* ---------- FAQ: papers stacked on the right ---------- */
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
+  align-items: center;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.faq-intro .page-title { max-width: 12ch; }
+.faq-art { width: 90px; margin-bottom: 1.5rem; }
+.faq-hint { margin: 0; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--cta-bg); }
+
+.mail-stack { display: grid; gap: 1rem; width: min(100%, 480px); justify-self: end; }
+.mail {
+  position: relative;
+  padding: 1.4rem 1.5rem 1.5rem;
+  background-color: var(--sheet);
+  /* faint ruled lines, like notepaper */
+  background-image: repeating-linear-gradient(to bottom, transparent 0 27px, rgba(17, 17, 17, 0.07) 27px 28px);
   border: 2px solid var(--ink);
   border-radius: 14px 5px 16px 6px / 6px 16px 5px 14px;
+  box-shadow: 4px 5px 0 rgba(17, 17, 17, 0.12);
 }
-.faq summary {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  cursor: pointer;
-  list-style: none;
-  font-size: 0.95rem;
+.mail h3 { margin: 0 3rem 0.7rem 0; font-size: 1.1rem; font-weight: 400; line-height: 1.6; color: var(--cta-bg); }
+.mail p { margin: 0; font-size: 0.9rem; line-height: 1.9; }
+.mail a { color: var(--cta-bg); text-decoration: underline; text-underline-offset: 3px; }
+/* little postage stamp in the corner */
+.mail::after {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  right: 1.1rem;
+  width: 1.9rem;
+  height: 2.3rem;
+  background: var(--wash-yellow);
+  border: 2px dashed var(--ink);
+  rotate: 5deg;
+  opacity: 0.85;
 }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; flex: none; color: var(--cta-bg); }
-.faq details[open] summary::after { content: "\2013"; }
-.faq details p { margin: 0; padding: 0 1.25rem 1.1rem; font-size: 0.9rem; line-height: 1.8; }
-.faq summary:focus-visible { outline: 3px solid var(--cta-bg); outline-offset: 2px; border-radius: 10px; }
 
-/* ---------- Waitlist ---------- */
+/* Scroll-driven stack (switched on by script/main.js; plain list otherwise) */
+.faq-stack.page { padding: 0; }
+.faq-stack .faq-scroll { height: calc(100vh + (var(--n, 6) - 1) * 70vh); }
+.faq-stack .faq-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  padding: 5.5rem 1.25rem 2rem;
+}
+.faq-stack .mail-stack { position: relative; display: block; height: clamp(250px, 38vh, 320px); margin-bottom: 3rem; }
+.faq-stack .mail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+.faq-stack .mail.is-top { pointer-events: auto; }
+
+/* ---------- Waitlist (home page) ---------- */
 .page-last { padding-bottom: clamp(5rem, 14vh, 9rem); }
 .waitlist-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.waitlist-inner .page-title { max-width: none; }
-.waitlist-inner .lead { margin-bottom: 1.5rem; }
 .waitlist-art { width: min(100%, 300px); margin-bottom: 1rem; }
-.waitlist-form { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; width: 100%; }
-.waitlist-form input {
-  flex: 1 1 14rem;
-  max-width: 20rem;
-  padding: 0.85rem 1.2rem;
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--ink);
+.lets-play {
+  margin: 0 0 1rem;
+  font-size: clamp(2.8rem, 10vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--cta-bg);
+  /* the font has no bold, so thicken the letters with an outline */
+  -webkit-text-stroke: 2px var(--cta-bg);
+  paint-order: stroke fill;
+}
+.waitlist-inner .lead { margin-bottom: 1.5rem; }
+.perks {
+  width: min(100%, 420px);
+  margin-top: 2.75rem;
+  padding: 1.4rem 1.5rem 1.6rem;
+  text-align: left;
   background: var(--sheet);
   border: 2px solid var(--ink);
-  border-radius: 999px;
+  border-radius: 18px 6px 20px 8px / 8px 20px 6px 18px;
+  box-shadow: 4px 5px 0 rgba(17, 17, 17, 0.12);
+  rotate: -0.5deg;
 }
-.waitlist-form button {
-  padding: 0.85rem 1.7rem;
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--cta-text);
-  background: var(--cta-bg);
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: filter 0.2s ease, transform 0.2s ease;
-}
-.waitlist-form button:hover { filter: brightness(1.12); }
-.waitlist-form button:active { transform: scale(0.97); }
-.waitlist-form input:focus-visible,
-.waitlist-form button:focus-visible { outline: 3px solid var(--cta-bg); outline-offset: 3px; }
-.form-note { min-height: 1.5em; margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--cta-bg); }
-.sr-only {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+.perks h3 { margin: 0 0 0.9rem; font-size: 1.05rem; font-weight: 400; color: var(--cta-bg); }
+.perks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.perks li { position: relative; padding-left: 1.9rem; font-size: 0.9rem; line-height: 1.7; }
+.perks li::before {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  top: 0.3rem;
+  width: 0.4rem;
+  height: 0.8rem;
+  border: solid var(--cta-bg);
+  border-width: 0 3px 3px 0;
+  rotate: 45deg;
 }
 
 /* ---------- The drawings ---------- */
@@ -187,8 +225,180 @@
 .js .sketch .fill,
 .js .sketch .lbl { fill-opacity: 0; }
 
+/* Drawings that trace themselves on a timer (not scroll), e.g. the thank-you ghost */
+@keyframes trace { from { stroke-dashoffset: 1; stroke-opacity: 1; } to { stroke-dashoffset: 0; stroke-opacity: 1; } }
+@keyframes wash { to { fill-opacity: 1; } }
+.js .sketch.auto .draw { animation: trace 0.6s ease forwards; animation-delay: var(--t, 0s); }
+.js .sketch.auto .fill,
+.js .sketch.auto .lbl { animation: wash 0.6s ease forwards; animation-delay: var(--tf, 1.6s); }
+
+/* Drawings that are always fully drawn (the hero ghost) */
+.js .sketch.still .draw { stroke-dasharray: none; stroke-dashoffset: 0; stroke-opacity: 1; }
+.js .sketch.still .fill,
+.js .sketch.still .lbl { fill-opacity: 1; }
+
+/* ---------- Loader ---------- */
+html.loading { overflow: hidden; }
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+.js .loader { display: flex; animation: loader-out 0.5s ease 4.5s forwards; } /* safety: leaves even if the script fails */
+.no-loader .loader { display: none; }
+.loader.is-done { opacity: 0; visibility: hidden; }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+.loader-inner { display: grid; justify-items: center; gap: 1rem; }
+.loader .sketch { width: 130px; }
+.loader-word { margin: 0; font-size: 1.25rem; color: var(--cta-bg); animation: fade-in 0.8s ease 1s both; }
+
+/* Loader status line */
+.loader-log { list-style: none; text-align: center; margin: 0.35rem 0 0; padding: 0; min-height: 1.6em; font-size: 0.85rem; line-height: 1.6; color: var(--ink); }
+.loader-log li { opacity: 0; white-space: nowrap; animation: log-in 0.25s ease var(--l) both; }
+.loader-log span { opacity: 0.8; }
+.loader-pct { margin: 0; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--cta-bg); font-variant-numeric: tabular-nums; }
+@keyframes log-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 480px) { .loader-log { font-size: 0.78rem; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Hero ---------- */
+#hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 5rem);
+  padding: 0.5rem 1.25rem 3.5rem;
+  text-align: center;
+}
+.hero-inner { display: flex; flex-direction: column; align-items: center; }
+.hero-art { position: relative; width: min(100%, 380px); height: 250px; margin-bottom: 1.5rem; }
+.hero-art .sketch { position: absolute; left: 50%; top: 0; width: 170px; translate: -50% 0; animation: bob 5s ease-in-out infinite; }
+.eyes { transition: transform 0.12s ease-out; }
+.sketch .tear {
+  fill: var(--wash-blue);
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: tear-fall 3.8s ease-in infinite;
+}
+@keyframes tear-fall {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  15% { transform: translateY(0) scale(1); opacity: 1; }
+  70% { transform: translateY(46px); opacity: 1; }
+  100% { transform: translateY(58px); opacity: 0; }
+}
+@keyframes bob { 50% { translate: -50% -8px; } }
+
+.tile {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.9rem;
+  font-size: 1.2rem;
+  background: var(--wash-yellow);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 2px 3px 0 rgba(17, 17, 17, 0.12);
+  rotate: var(--r, 0deg);
+  animation: float 5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes float { 50% { translate: 0 -10px; } }
+/* Candy colours: each tile keeps its colour when it swaps places (see the tile shuffle in script/main.js) */
+.hero-art .tile:nth-of-type(2n) { background: var(--wash-blue); }
+.hero-art .tile:nth-of-type(3n) { background: var(--wash-red); }
+
+.hero-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.6rem, 10vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--cta-bg);
+  -webkit-text-stroke: 2px var(--cta-bg);
+  paint-order: stroke fill;
+}
+.hero-tag { margin: 0 0 2rem; max-width: 30rem; font-size: 1rem; line-height: 1.9; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+
+/* Entrance after the loader */
+.hero-in .hero-item { animation: rise 0.8s ease both; animation-delay: calc(var(--i, 0) * 0.14s); }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Extra motion ---------- */
+/* Scope: tears that fall as you scroll, and a counter */
+.sketch path.tear-n { transform-box: fill-box; transition: transform 0.55s ease-in, opacity 0.55s ease-in; }
+.sketch path.tear-n.gone { transform: translateY(48px); opacity: 0; }
+.tear-count { margin: 0 0 0.75rem; text-align: center; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--cta-bg); }
+
+/* Gameplay: each card plays a little loop once it has finished drawing */
+.sketch .pulse, .sketch .bounce, .sketch .slam, .sketch .pop { transform-box: fill-box; transform-origin: center; }
+.sketch.done .pulse { animation: pulse 1.8s ease-in-out infinite; }
+.sketch.done .bounce { animation: nudge 1.2s ease-in-out infinite; }
+.sketch.done .slam { animation: slam 0.5s ease-out; }
+.sketch.done .pop { animation: pop 0.6s ease-out 0.15s both; }
+@keyframes pulse { 50% { transform: scale(1.05); } }
+@keyframes nudge { 50% { transform: translateY(-6px); } }
+@keyframes slam { 0% { transform: scale(1.7); } 60% { transform: scale(0.94); } 100% { transform: scale(1); } }
+@keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@media (hover: hover) {
+  .panel { transition: rotate 0.25s ease, translate 0.25s ease, box-shadow 0.25s ease; }
+  .panel:hover { rotate: 0deg; translate: 0 -5px; box-shadow: 6px 9px 0 rgba(17, 17, 17, 0.14); }
+}
+
+/* FAQ: a paper clip on every sheet (red on the last one) */
+.mail::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 1.3rem;
+  width: 12px;
+  height: 34px;
+  border: 2px solid #8b8b8b;
+  border-radius: 8px;
+  background: transparent;
+  z-index: 1;
+}
+.mail:last-child::before { border-color: var(--red); }
+
+/* Waitlist (home): floating bubble, stamped "100", one wiggle on the button */
+.waitlist-art .sketch { animation: bob-y 3.5s ease-in-out infinite; }
+@keyframes bob-y { 50% { transform: translateY(-8px); } }
+.perks { position: relative; }
+.badge100 {
+  position: absolute;
+  top: -1.5rem;
+  right: -0.9rem;
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  font-size: 1.05rem;
+  color: var(--red);
+  background: var(--wash-red);
+  border: 3px double var(--red);
+  border-radius: 50%;
+  rotate: 12deg;
+}
+.js .perks:not(.is-in) .badge100 { opacity: 0; }
+.perks.is-in .badge100 { animation: stamp 0.55s ease-out 0.5s both; }
+@keyframes stamp { 0% { transform: scale(2.4); opacity: 0; } 70% { transform: scale(0.92); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+.waitlist-inner .reveal.is-in .btn { animation: wiggle 0.7s ease 1s 1; }
+@keyframes wiggle { 20% { rotate: -3deg; } 40% { rotate: 3deg; } 60% { rotate: -2deg; } 80% { rotate: 2deg; } 100% { rotate: 0deg; } }
+
 /* Reduced motion: show everything, no movement */
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .mark { background-size: 100% 100%; transition: none; }
+  .js .sketch.auto .draw { animation: none; stroke-dashoffset: 0; stroke-opacity: 1; }
+  .js .sketch.auto .fill, .js .sketch.auto .lbl { animation: none; fill-opacity: 1; }
+  .tile, .hero-art .sketch, .sketch .tear, .hero-in .hero-item { animation: none; }
+  .loader { display: none !important; }
+  .sketch.done .pulse, .sketch.done .bounce, .sketch.done .slam, .sketch.done .pop,
+  .waitlist-art .sketch, .perks.is-in .badge100, .waitlist-inner .reveal.is-in .btn { animation: none; }
+  .js .perks .badge100 { opacity: 1; }
 }

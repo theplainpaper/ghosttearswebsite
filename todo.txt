@@ -13,34 +13,5 @@
 (Add new items as they come up)
 
 
-#Mouse
-- Let's change the mouse into a pencil icon
-- Let the mouse tril be pencil marks
 
-#Look at these websites and tell me if there is anything I can take from them to add to the site.
-- https://virl-ten.vercel.app/ (A waitlist I built with a friend a while back)
-- https://www.clay.com/gtm-engineering?ref=landing.love (A website I find a bit nice)
-- https://nvg8.io/ (But its down but there do have videos of the website on https://www.landing.love/sites/nvg8/)
-- https://www.coda.co/?utm_source=uiuxshowcase&utm_medium=referral
-
-#Ideas to add (from the reference sites)
-(Clay)
-- Loader text lines next to the ghost drawing ("sharpening pencils... counting tears... 10/10") + [ 0% ] counter (Finished)
-- "Built by" / playtesters strip with taped, torn-paper cards (and a sheet / cutting-mat texture) (torn edges + tape done, the strip itself still to do)
-(VIRL)
-- Short problem beat before Scope: "the last letter is the scariest" (Finished)
-- Founding player badge card (first 100) that you can peel or flip (Finished)
-- Longer FAQ: is it free? who is it for? do I need friends to play? ads / in-app purchases? (Finished)
-- Footer social links (Instagram, TikTok, Discord) (Finished)
-(NVG8)
-- Each section gets its own paper-wash colour (type stays the same) (first draft: alternate warm / plain sheets)
-- Hero letter tiles (G H O S T) rise, swap places and drop out in a loop, like they're being played (Finished)
-- FAQ: keep the stacked papers (not switching to a chat thread)
-- Scroll-driven ribbon between FAQ and Waitlist (taped paper strip) (Finished)
-- Torn-paper edges between sections + tape on cards (Finished)
-
-#Mouse Trails
-Sometimes for the pencil trail to show I'll have to select text and try dragging them then click.
-
-#Waitlist
-At the moment the waitlist is a seperte page with 
+# THe turning of the details into a letter and then mailing it to Ghosttears HQ was amazing. The only thing was that I'll like to be able to see it or read it after it's been sent.

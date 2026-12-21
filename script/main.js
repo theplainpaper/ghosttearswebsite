@@ -3,6 +3,7 @@
   const pill = document.querySelector(".nav-pill");
   const indicator = document.querySelector(".nav-indicator");
   const links = [...document.querySelectorAll(".nav-link")];
+  if (!pill || !indicator) return; // pages with only a back button (the waitlist)
 
   let active = links.find((l) => l.classList.contains("is-active")) || null; // none on pages like the waitlist
 
@@ -182,6 +183,19 @@
 
   section.classList.add("faq-stack");
   scroller.style.setProperty("--n", n);
+
+  // All the papers share one size: just tall enough for the longest answer
+  function fit() {
+    stack.style.height = "";
+    let tallest = 0;
+    cards.forEach((el) => {
+      el.style.height = "auto";
+      tallest = Math.max(tallest, el.offsetHeight);
+      el.style.height = "";
+    });
+    stack.style.height = `${Math.ceil(tallest) + 8}px`;
+  }
+  fit();
   let lastF = -1;
   let lastTop = -1;
 
@@ -242,10 +256,11 @@
   }
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", () => {
+    fit();
     lastF = -1;
     request();
   });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lastF = -1; request(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); lastF = -1; request(); });
   update();
 })();
 
@@ -355,7 +370,7 @@
 
   const pts = [];          // recent pencil positions
   const LIFE = 1400;       // ms until a mark has faded
-  const MAX = 160;
+  const MAX = 240;
   const GAP = 160;         // pause longer than this (ms) = pencil lifted, so no line is drawn across
   let running = false;
 
@@ -400,11 +415,31 @@
       ctx.stroke();
     }
 
-    if (pts.length > 1) requestAnimationFrame(frame);
-    else {
-      pts.length = 0;
-      running = false;
+    // keep going until every point has faded (a single point must not stop the loop,
+    // because browsers send one pointer event per frame, so the second point never arrives in time)
+    if (pts.length) requestAnimationFrame(frame);
+    else running = false;
+  }
+
+  function addPoint(x, y, now) {
+    const last = pts[pts.length - 1];
+    let w = 2;
+    let lift = true;
+    if (last) {
+      const dist = Math.hypot(x - last.x, y - last.y);
+      if (dist < 2.5) return;                            // ignore tiny jitters
+      lift = now - last.t > GAP;
+      w = Math.max(1.6, Math.min(3.4, 4 - dist / 12));   // fast = thin, slow = thick
     }
+    pts.push({
+      x,
+      y,
+      t: now,
+      w: w + (Math.random() - 0.5) * 0.4,
+      j: (Math.random() - 0.5) * 2.6,                    // fixed wobble per point, so it doesn't flicker
+      lift,
+    });
+    if (pts.length > MAX) pts.shift();
   }
 
   window.addEventListener(
@@ -412,25 +447,10 @@
     (e) => {
       if (e.pointerType !== "mouse") return;
       const now = performance.now();
-      const last = pts[pts.length - 1];
-      let w = 2;
-      let lift = true;
-      if (last) {
-        const dist = Math.hypot(e.clientX - last.x, e.clientY - last.y);
-        if (dist < 2.5) return;                          // ignore tiny jitters
-        lift = now - last.t > GAP;
-        w = Math.max(1.6, Math.min(3.4, 4 - dist / 12));   // fast = thin, slow = thick
-      }
-      pts.push({
-        x: e.clientX,
-        y: e.clientY,
-        t: now,
-        w: w + (Math.random() - 0.5) * 0.4,
-        j: (Math.random() - 0.5) * 2.6,                   // fixed wobble per point, so it doesn't flicker
-        lift,
-      });
-      if (pts.length > MAX) pts.shift();
-      if (!running) {
+      // browsers batch several mouse positions into one event; use them all for a smoother line
+      const batch = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      (batch.length ? batch : [e]).forEach((p) => addPoint(p.clientX, p.clientY, now));
+      if (pts.length && !running) {
         running = true;
         requestAnimationFrame(frame);
       }

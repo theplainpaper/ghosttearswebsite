@@ -8,7 +8,7 @@
   .faq-art { display: none; }
   .mail-stack { justify-self: center; }
   .faq-stack .faq-sticky { align-items: flex-start; padding-top: 5rem; }
-  .faq-stack .mail-stack { height: 280px; }
+  .faq-stack .mail-stack { height: 220px; }
 }
 
 @media (max-width: 520px) {

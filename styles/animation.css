@@ -180,7 +180,7 @@ main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
   height: 100vh;
   padding: 5.5rem 1.25rem 2rem;
 }
-.faq-stack .mail-stack { position: relative; display: block; height: clamp(250px, 38vh, 320px); margin-bottom: 3rem; }
+.faq-stack .mail-stack { position: relative; display: block; height: 200px; margin-bottom: 3rem; }
 .faq-stack .mail {
   position: absolute;
   top: 0;
@@ -489,7 +489,7 @@ html.loading { overflow: hidden; }
   color: inherit;
   background: none;
   border: 0;
-  cursor: pointer;
+  cursor: var(--hand, pointer);
   rotate: 2deg;
   transform-style: preserve-3d;
   transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);

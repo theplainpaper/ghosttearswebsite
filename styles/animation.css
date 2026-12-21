@@ -6,18 +6,10 @@
 
 /* ---------- Pages ---------- */
 .page {
+  /* alternate sections get a slightly warmer sheet (the ragged edge is in main.css) */
   position: relative;
   padding: clamp(3.5rem, 9vh, 6.5rem) 1.25rem;
   scroll-margin-top: 3rem;
-}
-.page + .page::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(90%, 1040px);
-  transform: translateX(-50%);
-  border-top: 2px dashed rgba(17, 17, 17, 0.14);
 }
 .page-inner { max-width: 1040px; margin: 0 auto; }
 
@@ -38,6 +30,56 @@
   transition: background-size 0.9s ease 0.35s;
 }
 .is-in .mark { background-size: 100% 100%; }
+
+main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
+
+/* ---------- Ribbon: a taped paper strip that slides as you scroll ---------- */
+.ribbon { position: relative; overflow: hidden; padding: 3.4rem 0 3.8rem; }
+.ribbon-strip {
+  position: relative;
+  width: 108%;
+  margin: 0 -4%;
+  rotate: -1.6deg;
+  background: var(--wash-yellow);
+  border-block: 2px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(17, 17, 17, 0.12);
+}
+.ribbon-clip { overflow: hidden; padding: 0.95rem 0; }
+.ribbon-track { display: flex; justify-content: center; }
+.ribbon-live .ribbon-track { justify-content: flex-start; width: max-content; will-change: transform; }
+.ribbon-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1.6rem;
+  padding-right: 1.6rem;
+  white-space: nowrap;
+  font-size: clamp(1rem, 2.8vw, 1.5rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rb-tear {
+  width: 0.7rem;
+  height: 1rem;
+  background: var(--wash-blue);
+  border: 2px solid var(--ink);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+}
+/* tape holding both ends down */
+.ribbon-strip::before,
+.ribbon-strip::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 78px;
+  height: 30px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.28), transparent 30%, rgba(255, 255, 255, 0.2)), rgba(207, 227, 245, 0.88);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.18);
+  clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
+}
+.ribbon-strip::before { left: 3.5%; translate: 0 -50%; rotate: -14deg; }
+.ribbon-strip::after { right: 3.5%; translate: 0 -50%; rotate: 11deg; }
 
 /* ---------- Text reveal ---------- */
 .js .reveal {
@@ -129,7 +171,7 @@
 
 /* Scroll-driven stack (switched on by script/main.js; plain list otherwise) */
 .faq-stack.page { padding: 0; }
-.faq-stack .faq-scroll { height: calc(100vh + (var(--n, 6) - 1) * 70vh); }
+.faq-stack .faq-scroll { height: calc(100vh + (var(--n, 6) - 1) * 55vh); }
 .faq-stack .faq-sticky {
   position: sticky;
   top: 0;
@@ -390,6 +432,107 @@ html.loading { overflow: hidden; }
 .waitlist-inner .reveal.is-in .btn { animation: wiggle 0.7s ease 1s 1; }
 @keyframes wiggle { 20% { rotate: -3deg; } 40% { rotate: 3deg; } 60% { rotate: -2deg; } 80% { rotate: 2deg; } 100% { rotate: 0deg; } }
 
+/* ---------- Problem beat: "the last letter is the scariest" ---------- */
+.beat-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.beat-kicker { margin: 0 0 1.6rem; font-size: 0.95rem; letter-spacing: 0.04em; }
+.beat-inner .page-title { max-width: 20ch; text-wrap: balance; }
+.beat-inner .lead { margin-bottom: 0; text-wrap: balance; }
+.beat-tiles { position: relative; display: flex; gap: 0.6rem; justify-content: center; margin-bottom: 2.6rem; padding-bottom: 1.2rem; }
+.btile {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3.4rem;
+  font-size: 1.5rem;
+  background: var(--wash-yellow);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 2px 3px 0 rgba(17, 17, 17, 0.12);
+  rotate: var(--r, 0deg);
+}
+.btile:nth-child(2) { --r: -3deg; }
+.btile:nth-child(3) { --r: 2deg; }
+.btile:nth-child(4) { --r: -2deg; }
+.btile-last { --r: 4deg; background: var(--wash-red); border-color: var(--red); color: var(--red); }
+.btear {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.6rem;
+  width: 0.7rem;
+  height: 1rem;
+  background: var(--wash-blue);
+  border: 2px solid var(--ink);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  opacity: 0;
+}
+.js .beat-tiles .btile { opacity: 0; }
+.js .beat-tiles.is-in .btile { animation: btile-in 0.5s ease both; animation-delay: calc(var(--i) * 0.14s + 0.2s); }
+.js .beat-tiles.is-in .btile-last { animation: btile-in 0.5s ease 0.9s both, btile-shake 2.4s ease 1.6s infinite; }
+.beat-tiles.is-in .btear { animation: btear-fall 2.4s ease-in 1.6s infinite; }
+@keyframes btile-in { from { opacity: 0; transform: translateY(-26px) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes btile-shake { 0%, 30%, 100% { translate: 0 0; } 5% { translate: -3px 0; } 10% { translate: 3px 0; } 15% { translate: -3px 0; } 20% { translate: 3px 0; } 25% { translate: -2px 0; } }
+@keyframes btear-fall {
+  0% { opacity: 0; transform: translateY(-8px) scale(0.5); }
+  15% { opacity: 1; transform: translateY(0) scale(1); }
+  75% { opacity: 1; transform: translateY(26px); }
+  100% { opacity: 0; transform: translateY(36px); }
+}
+
+/* ---------- Founding player card (flips on tap) ---------- */
+.badge-wrap { margin-top: 2.4rem; perspective: 900px; display: grid; justify-items: center; gap: 0.8rem; }
+.badge-card {
+  position: relative;
+  width: 220px;
+  height: 290px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  rotate: 2deg;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.badge-card.is-flipped { transform: rotateY(180deg); }
+.badge-card:focus-visible { outline: 3px solid var(--cta-bg); outline-offset: 6px; }
+.badge-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.7rem;
+  padding: 1.3rem;
+  text-align: center;
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 18px 6px 20px 8px / 8px 20px 6px 18px;
+  box-shadow: 4px 5px 0 rgba(17, 17, 17, 0.12);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.badge-back { background: var(--wash-yellow); transform: rotateY(180deg); }
+.badge-seal {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  font-size: 2rem;
+  color: var(--red);
+  background: var(--wash-red);
+  border: 4px double var(--red);
+  border-radius: 50%;
+  rotate: -8deg;
+}
+.badge-face h3 { margin: 0; font-size: 1.1rem; font-weight: 400; color: var(--cta-bg); }
+.badge-face p { margin: 0; font-size: 0.85rem; line-height: 1.7; }
+.badge-hint { font-size: 0.75rem !important; letter-spacing: 0.04em; opacity: 0.6; }
+.badge-ghost { width: 70px; height: auto; filter: url(#pencil); }
+.badge-ghost path { fill: var(--sheet); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.badge-ghost circle { fill: var(--ink); }
+.badge-note { margin: 0; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--cta-bg); }
+
 /* Reduced motion: show everything, no movement */
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
@@ -401,4 +544,11 @@ html.loading { overflow: hidden; }
   .sketch.done .pulse, .sketch.done .bounce, .sketch.done .slam, .sketch.done .pop,
   .waitlist-art .sketch, .perks.is-in .badge100, .waitlist-inner .reveal.is-in .btn { animation: none; }
   .js .perks .badge100 { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .beat-tiles .btile { opacity: 1; }
+  .js .beat-tiles.is-in .btile, .js .beat-tiles.is-in .btile-last, .beat-tiles.is-in .btear { animation: none; }
+  .btear { opacity: 1; transform: translateY(14px); }
+  .badge-card { transition: none; }
 }

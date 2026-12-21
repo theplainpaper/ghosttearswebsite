@@ -173,7 +173,7 @@
   const n = cards.length;
   if (n < 2) return;
   const count = document.getElementById("faq-count");
-  const tilt = [-2.2, 1.6, -1.2, 2, -1.8, 1.2];
+  const tilt = [-2.2, 1.6, -1.2, 2, -1.8, 1.2, -1.6, 2.1, -0.9, 1.4];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const smooth = (a, b, v) => {
     const t = clamp((v - a) / (b - a));
@@ -527,4 +527,76 @@
     else swap();
   }
   setTimeout(() => setInterval(cycle, 3300), 2500);
+})();
+
+// Founding player card: tap to flip
+document.querySelectorAll(".badge-card").forEach((card) => {
+  card.addEventListener("click", () => {
+    card.setAttribute("aria-pressed", card.classList.toggle("is-flipped"));
+  });
+});
+
+// Ribbon: the strip slides as you scroll, and speeds up when you scroll fast
+(() => {
+  const track = document.getElementById("ribbon-track");
+  if (!track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ribbon = track.closest(".ribbon");
+  const group = track.querySelector(".ribbon-group");
+  ribbon.classList.add("ribbon-live");
+
+  let gw = 0;
+  let x = 0;
+  let vel = 0;
+  let dir = 1;
+  let lastY = 0;
+  let lastT = 0;
+  let raf = 0;
+  let visible = false;
+
+  // Repeat the text until the strip is wider than the screen
+  function build() {
+    track.querySelectorAll(".clone").forEach((g) => g.remove());
+    gw = group.getBoundingClientRect().width;
+    if (!gw) return;
+    const copies = Math.ceil((window.innerWidth * 1.15) / gw) + 1;
+    for (let i = 0; i < copies; i++) {
+      const c = group.cloneNode(true);
+      c.classList.add("clone");
+      track.appendChild(c);
+    }
+  }
+
+  function tick(now) {
+    if (!visible) {
+      raf = 0;
+      return;
+    }
+    const dt = Math.min(0.05, lastT ? (now - lastT) / 1000 : 0.016);
+    lastT = now;
+    const y = window.scrollY;
+    const speed = dt ? (y - lastY) / dt : 0;        // how fast the page is scrolling, px per second
+    lastY = y;
+    vel += (speed - vel) * Math.min(1, dt * 8);     // smoothed, so it eases in and out
+    if (Math.abs(vel) > 20) dir = vel > 0 ? 1 : -1; // keeps drifting the way you last scrolled
+    x += (26 * dir + vel * 0.35) * dt;
+    const wrapped = ((x % gw) + gw) % gw;
+    track.style.transform = `translate3d(${-wrapped}px, 0, 0)`;
+    raf = requestAnimationFrame(tick);
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible && !raf) {
+        lastY = window.scrollY;
+        lastT = 0;
+        raf = requestAnimationFrame(tick);
+      }
+    }).observe(ribbon);
+  }
+
+  const rebuild = () => build();
+  window.addEventListener("resize", rebuild);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
+  build();
 })();

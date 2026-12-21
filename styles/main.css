@@ -14,7 +14,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--paper);
+  /* no background here: the page colour comes from <html>, so the pencil trail can sit behind the content */
   font-family: var(--font);
   color: var(--ink);
   font-synthesis: none; /* no fake bold on the pencil font */
@@ -180,4 +180,72 @@ body::before {
 }
 
 /* Pencil trail (drawn by script/main.js) */
-.trail { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 400; pointer-events: none; }
+.trail { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; } /* behind all content, above the paper */
+
+
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative;
+  padding: 2.5rem 1.25rem 3rem;
+}
+.footer-inner { max-width: 1040px; margin: 0 auto; display: grid; justify-items: center; gap: 1.1rem; text-align: center; }
+.footer-brand { margin: 0; font-size: 1.25rem; color: var(--cta-bg); }
+.socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  height: var(--nav-height);
+  padding: 0 1.3rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--pill-bg);
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.socials a:hover { background: var(--pill-active); transform: translateY(-2px) rotate(-1deg); }
+.socials a:focus-visible { outline: 3px solid var(--cta-bg); outline-offset: 3px; }
+.footer-note { margin: 0; font-size: 0.8rem; opacity: 0.7; }
+
+/* ---------- Torn paper edges + tape ---------- */
+:root {
+  --torn-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='20' viewBox='0 0 240 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20 L0 5.7 L9 8.2 L17 6.7 L23 5.8 L32 2.8 L39 11.2 L44 5.2 L52 6.9 L58 8.7 L63 9.8 L69 8.2 L76 8.7 L85 4.4 L90 5.7 L97 6.4 L102 4.5 L108 2.2 L117 5.2 L124 9.7 L129 9.4 L134 9.8 L142 6.5 L148 4.2 L153 2.1 L161 2.9 L167 2.1 L175 3.4 L184 11.0 L190 5.1 L198 3.7 L205 9.8 L214 9.1 L220 13.0 L229 2.8 L235 4.1 L240 5.7 L240 20Z' fill='rgb(246,244,241)'/%3E%3C/svg%3E");
+  --torn-warm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='20' viewBox='0 0 240 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20 L0 5.7 L9 8.2 L17 6.7 L23 5.8 L32 2.8 L39 11.2 L44 5.2 L52 6.9 L58 8.7 L63 9.8 L69 8.2 L76 8.7 L85 4.4 L90 5.7 L97 6.4 L102 4.5 L108 2.2 L117 5.2 L124 9.7 L129 9.4 L134 9.8 L142 6.5 L148 4.2 L153 2.1 L161 2.9 L167 2.1 L175 3.4 L184 11.0 L190 5.1 L198 3.7 L205 9.8 L214 9.1 L220 13.0 L229 2.8 L235 4.1 L240 5.7 L240 20Z' fill='rgb(150,110,50)' fill-opacity='0.085'/%3E%3C/svg%3E");
+}
+/* every section, and the footer, starts with a ragged paper edge */
+.page::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -19px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: var(--torn-paper) repeat-x left bottom / 240px 20px;
+  filter: drop-shadow(0 -2px 1.5px rgba(17, 17, 17, 0.16));
+  pointer-events: none;
+}
+main > .page:nth-of-type(odd)::before { background-image: var(--torn-warm); }
+
+/* strips of tape on the cards */
+.panel, .perks, .wl-card { position: relative; }
+.panel::before,
+.perks::before,
+.wl-card::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 88px;
+  height: 25px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.28), transparent 30%, rgba(255, 255, 255, 0.2)), rgba(229, 223, 169, 0.82);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.18);
+  clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
+  z-index: 2;
+  pointer-events: none;
+}
+.panel:nth-child(even)::before { rotate: 3deg; background-color: rgba(207, 227, 245, 0.85); }
+.perks::before { left: 24%; rotate: -8deg; }
+.wl-card::before { background-color: rgba(207, 227, 245, 0.85); rotate: 2deg; }

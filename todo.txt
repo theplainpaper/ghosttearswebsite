@@ -8,7 +8,7 @@
 - Add Waitlist page (first draft)
 - Connect Waitlist to Formspree
 - Add Contact us (+ Formspree)
-- Add footer
+- Add footer (first draft: socials + copyright)
 
 (Add new items as they come up)
 
@@ -25,14 +25,22 @@
 
 #Ideas to add (from the reference sites)
 (Clay)
-- Loader text lines next to the ghost drawing ("sharpening pencils...") + [ 0% ] counter (Finished)
-- "Built by" / playtesters strip with taped, torn-paper cards (and a sheet / cutting-mat texture)
+- Loader text lines next to the ghost drawing ("sharpening pencils... counting tears... 10/10") + [ 0% ] counter (Finished)
+- "Built by" / playtesters strip with taped, torn-paper cards (and a sheet / cutting-mat texture) (torn edges + tape done, the strip itself still to do)
 (VIRL)
-- Short problem beat before Scope: "the last letter is the scariest"
-- Founding player badge card (first 100) that you can peel or flip
-- Longer FAQ: is it free? who is it for? do I need friends to play? ads / in-app purchases?
-- Footer social links (Instagram, TikTok, Discord)
+- Short problem beat before Scope: "the last letter is the scariest" (Finished)
+- Founding player badge card (first 100) that you can peel or flip (Finished)
+- Longer FAQ: is it free? who is it for? do I need friends to play? ads / in-app purchases? (Finished)
+- Footer social links (Instagram, TikTok, Discord) (Finished)
 (NVG8)
-- Each section gets its own paper-wash colour (type stays the same)
+- Each section gets its own paper-wash colour (type stays the same) (first draft: alternate warm / plain sheets)
 - Hero letter tiles (G H O S T) rise, swap places and drop out in a loop, like they're being played (Finished)
 - FAQ: keep the stacked papers (not switching to a chat thread)
+- Scroll-driven ribbon between FAQ and Waitlist (taped paper strip) (Finished)
+- Torn-paper edges between sections + tape on cards (Finished)
+
+#Mouse Trails
+Sometimes for the pencil trail to show I'll have to select text and try dragging them then click.
+
+#Waitlist
+At the moment the waitlist is a seperte page with 

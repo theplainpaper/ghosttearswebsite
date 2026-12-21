@@ -97,6 +97,23 @@
     </svg>
 
     <main>
+    <!--Problem beat-->
+    <section id="scariest" class="page">
+      <div class="page-inner beat-inner">
+        <p class="beat-kicker reveal">Four letters in. Everyone&rsquo;s smiling.</p>
+        <div class="beat-tiles reveal" aria-hidden="true">
+          <span class="btile" style="--i:0">G</span>
+          <span class="btile" style="--i:1">H</span>
+          <span class="btile" style="--i:2">O</span>
+          <span class="btile" style="--i:3">S</span>
+          <span class="btile btile-last" style="--i:4">T</span>
+          <span class="btear"></span>
+        </div>
+        <h2 class="page-title reveal">The last letter is <span class="mark">the scariest.</span></h2>
+        <p class="lead reveal">Nobody wants to be the one who finishes the word. That&rsquo;s the whole game.</p>
+      </div>
+    </section>
+
     <!--Scope-->
     <section id="scope" class="page">
       <div class="page-inner">
@@ -238,20 +255,24 @@
           <path class="draw fill ink" d="M60 122 a7 7 0 1 0 0.01 0Z" pathLength="1"/>
         </svg>
               </div>
-              <p class="faq-hint"><span id="faq-count">1 / 6</span> &middot; scroll to flip through</p>
+              <p class="faq-hint"><span id="faq-count">1 / 10</span> &middot; scroll to flip through</p>
             </div>
             <div class="mail-stack" id="mail-stack">
-          <article class="mail">
+<article class="mail">
             <h3>What can I play it on?</h3>
             <p>Ghosttears is being built for Android and iOS.</p>
           </article>
           <article class="mail">
-            <h3>Do I need an internet connection?</h3>
-            <p>No. The first version works offline with a built-in dictionary.</p>
-          </article>
-          <article class="mail">
             <h3>How many people can play?</h3>
             <p>Two to five players, sharing one phone.</p>
+          </article>
+          <article class="mail">
+            <h3>Do I need friends to play?</h3>
+            <p>You need at least one other person. It&rsquo;s a game for two to five players passing one phone, so grab a friend, a sibling or whoever&rsquo;s nearby.</p>
+          </article>
+          <article class="mail">
+            <h3>Do I need an internet connection?</h3>
+            <p>No. The first version works offline with a built-in dictionary.</p>
           </article>
           <article class="mail">
             <h3>How do I win?</h3>
@@ -262,6 +283,20 @@
             <p>Yes. Play relaxed, or time every letter, or the whole game.</p>
           </article>
           <article class="mail">
+            <h3>Who is it for?</h3>
+            <p>Anyone who likes word games and a little friendly bluffing. Think game nights, road trips and long lunch breaks.</p>
+          </article>
+          <!-- CONFIRM: replace with your real pricing answer -->
+          <article class="mail">
+            <h3>Is it free?</h3>
+            <p>We haven&rsquo;t locked in pricing yet. Join the waitlist and you&rsquo;ll hear first.</p>
+          </article>
+          <!-- CONFIRM: replace with your real answer on ads / in-app purchases -->
+          <article class="mail">
+            <h3>Are there ads or in-app purchases?</h3>
+            <p>We haven&rsquo;t finalised that yet. We&rsquo;ll share the details before launch.</p>
+          </article>
+          <article class="mail">
             <h3>When does it launch?</h3>
             <p>There&rsquo;s no date yet. <a href="templates/waitlist.html">Join the waitlist</a> to be first to know.</p>
           </article>
@@ -270,6 +305,19 @@
         </div>
       </div>
     </section>
+
+    <!--Ribbon-->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-strip">
+        <div class="ribbon-clip">
+          <div class="ribbon-track" id="ribbon-track">
+            <div class="ribbon-group">
+              <span>Add a letter</span><i class="rb-tear"></i><span>Don&rsquo;t finish the word</span><i class="rb-tear"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!--Waitlist-->
     <section id="waitlist" class="page page-last">
@@ -301,11 +349,41 @@
             <li>A say in what we build next</li>
           </ul>
         </div>
+        <div class="badge-wrap reveal">
+          <button type="button" class="badge-card" aria-pressed="false" aria-label="Founding player badge. Press to flip the card.">
+            <span class="badge-face badge-front">
+              <span class="badge-seal" aria-hidden="true">100</span>
+              <h3>Founding player</h3>
+              <p class="badge-hint">tap to flip</p>
+            </span>
+            <span class="badge-face badge-back">
+              <svg class="badge-ghost" viewBox="40 14 120 160" aria-hidden="true" focusable="false">
+                <path d="M50 160 L50 84 C50 46 75 24 100 24 C125 24 150 46 150 84 L150 160 L132 144 L116 160 L100 144 L84 160 L68 144 Z"/>
+                <circle cx="82" cy="82" r="6"/>
+                <circle cx="118" cy="82" r="6"/>
+              </svg>
+              <p>Only the first 100 players on the waitlist get this badge.</p>
+              <p class="badge-hint">tap to flip back</p>
+            </span>
+          </button>
+        </div>
       </div>
     </section>
     </main>
     <!--Contact-us-->
     <!--Footer-->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-brand">Ghosttears</p>
+        <!-- TODO: replace YOUR_HANDLE / YOUR_INVITE with your real accounts -->
+        <ul class="socials" aria-label="Social links">
+          <li><a href="https://www.instagram.com/YOUR_HANDLE" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@YOUR_HANDLE" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener">Discord</a></li>
+        </ul>
+        <p class="footer-note">&copy; 2026 Ghosttears</p>
+      </div>
+    </footer>
     <script src="script/main.js" defer></script>
 </body>
 </html>

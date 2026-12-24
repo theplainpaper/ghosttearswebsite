@@ -12,6 +12,11 @@
 
 (Add new items as they come up)
 
+#### Discussion
+I think we are relatively done with the site it just left with some form
+# Waitlist Form: Sent waitlist data to database. Confirm email addresses sent by the users.
+Sent confirmation email to let the users know that they have been added to the waitlist.
+Also after the userjoins the waitlist there should be a prompt to join the social media handles.
 
-
-# THe turning of the details into a letter and then mailing it to Ghosttears HQ was amazing. The only thing was that I'll like to be able to see it or read it after it's been sent.
+#FAQ form: This should be added under the FAQ cards section. It takes name, phone, email and message.
+I'll use formpree for this unless for this unless there is a reason to use another service.

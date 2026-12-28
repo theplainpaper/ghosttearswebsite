@@ -894,3 +894,7 @@ html.loading { overflow: hidden; }
   .badge-card, .panel, .btn, .nav-cta, .faq-dot { transition: none; transform: none; }
   .logo-ring-fill { stroke-dashoffset: 0; }
 }
+/* ---------- Logo animate in ---------- */
+.js .logo { opacity: var(--logo-in, 0); }
+.js .logo:focus-visible { opacity: 1; }
+.ghost-flyer.sketch { position: fixed; left: 0; top: 0; z-index: 101; pointer-events: none; display: none; }

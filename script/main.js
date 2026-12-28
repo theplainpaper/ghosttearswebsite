@@ -1099,3 +1099,41 @@ document.querySelectorAll(".badge-card").forEach((card) => {
     { passive: true }
   );
 })();
+
+// ---------- Logo animate in: the hero ghost flies into the navbar ----------
+(() => {
+  const ghost = document.getElementById("hero-ghost");
+  const logo = document.querySelector(".logo");
+  const mark = logo && logo.querySelector(".logo-ghost");
+  if (!ghost || !mark) return;
+
+  const flyer = ghost.cloneNode(true);
+  flyer.removeAttribute("id");
+  flyer.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+  flyer.classList.remove("hero-ghost-hiding");
+  flyer.classList.add("ghost-flyer");
+  document.body.appendChild(flyer);
+
+  GT.onTick(({ nativeY, vh }) => {
+    const p = GT.clamp(nativeY / (vh * 0.45));
+    const landed = p >= 1;
+    const flying = !GT.reduce && p > 0 && !landed;
+
+    logo.style.setProperty("--logo-in", GT.reduce ? (p > 0 ? 1 : 0) : GT.smoothstep(0.55, 1, p));
+    logo.style.pointerEvents = p > 0 ? "" : "none";
+    mark.style.visibility = landed || GT.reduce ? "" : "hidden";
+    ghost.style.visibility = p > 0 && !GT.reduce ? "hidden" : "";
+    flyer.style.display = flying ? "block" : "none";
+    if (!flying) return;
+
+    const from = ghost.getBoundingClientRect();
+    const to = mark.getBoundingClientRect();
+    const t = GT.smoothstep(0, 1, p);
+    const x = GT.lerp(from.left + from.width / 2, to.left + to.width / 2, t);
+    const y = GT.lerp(from.top + from.height / 2, to.top + to.height / 2, t);
+    const scale = GT.lerp(1, to.height / from.height, t);
+    flyer.style.width = `${from.width}px`;
+    flyer.style.height = `${from.height}px`;
+    flyer.style.transform = `translate(${x - from.width / 2}px, ${y - from.height / 2}px) scale(${scale})`;
+  });
+})();

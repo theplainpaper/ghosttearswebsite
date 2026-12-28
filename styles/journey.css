@@ -24,11 +24,11 @@
 .route .end-dot { fill: var(--pill-active); transform-box: fill-box; transform-origin: center; scale: 0; transition: scale .5s var(--ease-spring) .15s; }
 .journey.is-done .end-dot { scale: 1; }
 /* the marker lifts and taps the final dot */
-.journey.is-done .marker { animation: tap .5s ease-in-out; }
-@keyframes tap { 40% { translate: 0 -28px; } 75% { translate: 0 3px; } }
+.journey.is-done .marker { translate: 16px -22px; animation: tap .6s ease-in-out; }
+@keyframes tap { 0% { translate: 0 0; } 35% { translate: 0 -28px; } 65% { translate: 0 3px; } }
 
 @media (max-width: 820px) {
-  .journey.gameplay-grid { gap: 3.5rem; padding-left: 48px; }
+  .journey.gameplay-grid { gap: 5.5rem; padding-left: 66px; }
   .journey .panel.panel { align-self: stretch; width: 100%; }
   .route .ink-line { stroke-width: 12; }
   .journey.is-live .panel.panel:not(.is-on) { translate: 40px 24px; rotate: 3deg; }

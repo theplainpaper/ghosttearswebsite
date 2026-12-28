@@ -47,12 +47,12 @@
   function build() {
     const W = grid.clientWidth, H = grid.clientHeight;
     narrow = matchMedia("(max-width: 820px)").matches;
-    const points = [[narrow ? 18 : W * 0.5, 0]];
+    const points = [[narrow ? 30 : W * 0.5, 0]];
     panels.forEach((p, i) => {
-      const x = narrow ? (i % 2 ? 30 : 8) : W * (i % 2 ? 0.2 : 0.8);
+      const x = narrow ? (i % 2 ? 44 : 16) : W * (i % 2 ? 0.2 : 0.8);
       points.push([x, p.offsetTop + p.offsetHeight / 2]);
     });
-    points.push([narrow ? 18 : W * 0.5, H - 40]);
+    points.push([narrow ? 30 : W * 0.5, H - 40]);
 
     let d = `M${points[0]}`;
     stops = [[0, 0]];
@@ -61,7 +61,7 @@
       const my = (ay + by) / 2;
       if (i === 3) { // the loop, halfway between cards 2 and 3
         const mx = (ax + bx) / 2, s = bx > ax ? 1 : -1;
-        const k = narrow ? 24 : 80, h = narrow ? 44 : 100;
+        const k = narrow ? 36 : 80, h = narrow ? 60 : 100;
         d += ` C${ax},${my} ${mx - s * k},${my} ${mx},${my}`;
         d += ` C${mx + s * k},${my} ${mx + s * k},${my - h} ${mx},${my - h}`;
         d += ` C${mx - s * k},${my - h} ${mx - s * k},${my} ${mx},${my}`;
@@ -77,7 +77,7 @@
     const [ex, ey] = points[points.length - 1];
     dot.setAttribute("cx", ex);
     dot.setAttribute("cy", ey);
-    dot.setAttribute("r", narrow ? 11 : 24);
+    dot.setAttribute("r", narrow ? 14 : 24);
     size.setAttribute("transform", `scale(${narrow ? 12 / 28 : 1})`);
     queue();
   }

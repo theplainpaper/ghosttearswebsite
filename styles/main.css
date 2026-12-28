@@ -7,9 +7,7 @@ html {
   background: var(--paper);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
+/* Smooth scrolling is handled by script/main.js without hijacking native wheel physics */
 
 body {
   margin: 0;
@@ -18,6 +16,7 @@ body {
   font-family: var(--font);
   color: var(--ink);
   font-synthesis: none; /* no fake bold on the pencil font */
+  overflow-x: clip;
 }
 
 /* ---------- Header / layout ---------- */
@@ -39,8 +38,9 @@ body {
   gap: var(--nav-gap);
 }
 
-/*Logo circle (blank)*/
+/* Logo circle with tiny ghost & scroll-progress ring */
 .logo {
+  position: relative;
   flex: none;
   display: grid;
   place-items: center;
@@ -48,11 +48,47 @@ body {
   height: var(--nav-height);
   border-radius: 50%;
   background: var(--logo-bg);
-  overflow: hidden;
-  transition: transform 0.2s ease;
+  overflow: visible;
+  text-decoration: none;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
 }
 .logo img { width: 60%; height: 60%; object-fit: contain; }
-.logo:hover { transform: scale(1.06); }
+.logo:hover { transform: scale(1.1) rotate(-4deg); background: var(--pill-active); }
+.logo:active { transform: scale(0.95); }
+.logo-ring {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.logo-ring-track {
+  fill: none;
+  stroke: rgba(112, 64, 45, 0.16);
+  stroke-width: 2.2;
+}
+.logo-ring-fill {
+  fill: none;
+  stroke: var(--cta-bg);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.logo-ghost {
+  width: 58%;
+  height: 58%;
+  overflow: visible;
+}
+.logo-ghost path {
+  fill: var(--sheet);
+  stroke: var(--ink);
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+.logo-ghost circle { fill: var(--ink); }
+.logo-eyes { transition: transform 0.18s ease-out; }
 
 /*Pill*/
 .nav-pill {
@@ -62,6 +98,7 @@ body {
   height: var(--nav-height);
   border-radius: 999px;
   background: var(--pill-bg);
+  box-shadow: 0 2px 0 rgba(17, 17, 17, 0.08);
 }
 
 .nav-links {
@@ -90,7 +127,11 @@ body {
   border-radius: 999px;
 }
 
-.nav-link { color: var(--ink); }
+.nav-link {
+  color: var(--ink);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.nav-link:hover { transform: translateY(-1px); }
 
 /* Sliding highlight behind the links (positioned by script.js) */
 .nav-indicator {
@@ -101,8 +142,8 @@ body {
   width: 0;
   border-radius: 999px;
   background: var(--pill-active);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
@@ -113,10 +154,17 @@ body {
   background: var(--cta-bg);
   color: var(--cta-text);
   padding: 0 1.9rem;
-  transition: filter 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.2s ease,
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.nav-cta:hover { filter: brightness(1.12); }
-.nav-cta:active { transform: scale(0.97); }
+.nav-cta:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 12px rgba(112, 64, 45, 0.28);
+}
+.nav-cta:active { transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(0.95); }
 
 /* Keyboard focus */
 .nav-link:focus-visible,
@@ -128,6 +176,7 @@ body {
 
 /* ---------- Shared bits ---------- */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -136,17 +185,44 @@ body {
   font-size: 0.95rem;
   color: var(--cta-text);
   background: var(--cta-bg);
-  border: 2px solid var(--cta-bg);
+  border: 2px solid var(--ink);
   border-radius: 999px;
   text-decoration: none;
   cursor: pointer;
-  transition: filter 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+  box-shadow: 3px 4px 0 rgba(17, 17, 17, 0.18);
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.2s ease,
+              background 0.25s ease;
 }
-.btn:hover { filter: brightness(1.12); }
-.btn:active { transform: scale(0.97); }
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 253, 247, 0.2) 50%, transparent 80%);
+  transform: translateX(-110%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn:hover {
+  filter: brightness(1.06);
+  transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) - 2px), 0);
+  box-shadow: 4px 7px 0 rgba(17, 17, 17, 0.22);
+}
+.btn:hover::after { transform: translateX(110%); }
+.btn:active {
+  transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) + 2px), 0) scale(0.97);
+  box-shadow: 1px 1px 0 rgba(17, 17, 17, 0.2);
+}
 .btn:focus-visible { outline: 3px solid var(--cta-bg); outline-offset: 3px; }
-.btn[disabled] { opacity: 0.6; cursor: default; }
-.btn-quiet { color: var(--ink); background: transparent; border-color: var(--ink); }
+.btn[disabled] { opacity: 0.6; cursor: default; transform: none; box-shadow: none; }
+.btn-quiet { color: var(--ink); background: var(--sheet); border-color: var(--ink); }
+.btn-quiet:hover { background: var(--wash-yellow); filter: none; }
+.btn-quiet::after { display: none; }
+
+.magnetic { will-change: transform; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -206,16 +282,16 @@ body::before {
   text-decoration: none;
   background: var(--pill-bg);
   border-radius: 999px;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
 }
-.socials a:hover { background: var(--pill-active); transform: translateY(-2px) rotate(-1deg); }
+.socials a:hover { background: var(--pill-active); transform: translateY(-3px) rotate(-2deg); box-shadow: 2px 4px 0 rgba(17, 17, 17, 0.14); }
 .socials a:focus-visible { outline: 3px solid var(--cta-bg); outline-offset: 3px; }
 .footer-note { margin: 0; font-size: 0.8rem; opacity: 0.7; }
 
 /* ---------- Torn paper edges + tape ---------- */
 :root {
   --torn-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='20' viewBox='0 0 240 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20 L0 5.7 L9 8.2 L17 6.7 L23 5.8 L32 2.8 L39 11.2 L44 5.2 L52 6.9 L58 8.7 L63 9.8 L69 8.2 L76 8.7 L85 4.4 L90 5.7 L97 6.4 L102 4.5 L108 2.2 L117 5.2 L124 9.7 L129 9.4 L134 9.8 L142 6.5 L148 4.2 L153 2.1 L161 2.9 L167 2.1 L175 3.4 L184 11.0 L190 5.1 L198 3.7 L205 9.8 L214 9.1 L220 13.0 L229 2.8 L235 4.1 L240 5.7 L240 20Z' fill='rgb(246,244,241)'/%3E%3C/svg%3E");
-  --torn-warm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='20' viewBox='0 0 240 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20 L0 5.7 L9 8.2 L17 6.7 L23 5.8 L32 2.8 L39 11.2 L44 5.2 L52 6.9 L58 8.7 L63 9.8 L69 8.2 L76 8.7 L85 4.4 L90 5.7 L97 6.4 L102 4.5 L108 2.2 L117 5.2 L124 9.7 L129 9.4 L134 9.8 L142 6.5 L148 4.2 L153 2.1 L161 2.9 L167 2.1 L175 3.4 L184 11.0 L190 5.1 L198 3.7 L205 9.8 L214 9.1 L220 13.0 L229 2.8 L235 4.1 L240 5.7 L240 20Z' fill='rgb(150,110,50)' fill-opacity='0.085'/%3E%3C/svg%3E");
+  --torn-warm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='20' viewBox='0 0 240 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20 L0 5.7 L9 8.2 L17 6.7 L23 5.8 L32 2.8 L39 11.2 L44 5.2 L52 6.9 L58 8.7 L63 9.8 L69 8.2 L76 8.7 L85 4.4 L90 5.7 L97 6.4 L102 4.5 L108 2.2 L117 5.2 L124 9.7 L129 9.4 L134 9.8 L142 6.5 L148 4.2 L153 2.1 L161 2.9 L167 2.1 L175 3.4 L184 11.0 L190 5.1 L198 3.7 L205 9.8 L214 9.1 L220 13.0 L229 2.8 L235 4.1 L240 5.7 L240 20Z' fill='rgb(238,233,225)'/%3E%3C/svg%3E");
 }
 /* every section, and the footer, starts with a ragged paper edge */
 .page::before,
@@ -226,8 +302,9 @@ body::before {
   left: 0;
   right: 0;
   height: 20px;
+  z-index: 4;
   background: var(--torn-paper) repeat-x left bottom / 240px 20px;
-  filter: drop-shadow(0 -2px 1.5px rgba(17, 17, 17, 0.16));
+  filter: drop-shadow(0 -3px 2px rgba(17, 17, 17, 0.14));
   pointer-events: none;
 }
 main > .page:nth-of-type(odd)::before { background-image: var(--torn-warm); }

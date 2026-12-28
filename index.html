@@ -20,6 +20,7 @@
         })();
     </script>
     <title>Ghosttears</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 14 120 160'%3E%3Cpath d='M50 160 L50 84 C50 46 75 24 100 24 C125 24 150 46 150 84 L150 160 L132 144 L116 160 L100 144 L84 160 L68 144 Z' fill='%23fffdf7' stroke='%23111' stroke-width='9' stroke-linejoin='round'/%3E%3Ccircle cx='82' cy='82' r='8' fill='%23111'/%3E%3Ccircle cx='118' cy='82' r='8' fill='%23111'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles/theme.css">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/animation.css">
@@ -43,11 +44,22 @@
             <p class="loader-pct" aria-hidden="true">[ <span id="loader-pct">0</span>% ]</p>
         </div>
     </div>
-    <!--Navbar-->
+        <!--Navbar-->
     <header class="site-header">
         <nav class="navbar" aria-label="Main">
-        <!-- <img src="logo.png" alt="Logo"> -->
-        <a class="logo" href="#top" aria-label="Home"></a>
+        <a class="logo" href="#top" aria-label="Home — back to top">
+            <svg class="logo-ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+                <circle class="logo-ring-track" cx="22" cy="22" r="19"/>
+                <circle class="logo-ring-fill" id="scroll-ring" cx="22" cy="22" r="19" pathLength="1"/>
+            </svg>
+            <svg class="logo-ghost" viewBox="40 14 120 160" aria-hidden="true" focusable="false">
+                <path d="M50 160 L50 84 C50 46 75 24 100 24 C125 24 150 46 150 84 L150 160 L132 144 L116 160 L100 144 L84 160 L68 144 Z"/>
+                <g class="logo-eyes" id="logo-eyes">
+                    <circle cx="82" cy="82" r="8"/>
+                    <circle cx="118" cy="82" r="8"/>
+                </g>
+            </svg>
+        </a>
         <div class="nav-pill">
             <span class="nav-indicator" aria-hidden="true"></span>
 
@@ -56,19 +68,61 @@
             <li><a href="#gameplay" class="nav-link">Gameplay</a></li>
             <li><a href="#faq" class="nav-link">FAQ</a></li>
             </ul>
-            <a href="templates/waitlist.html" class="nav-cta">Waitlist</a>
+            <a href="templates/waitlist.html" class="nav-cta magnetic">Waitlist</a>
         </div>
         </nav>
     </header>
-    <!--Hero-->
+    <!--Hero (Firewatch-style multi-plane parallax diorama)-->
     <section id="hero">
-      <div class="hero-inner">
-        <div class="hero-art hero-item" style="--i:0">
-          <span class="tile" style="--r:-10deg;--d:0s;left:6%;top:6%" aria-hidden="true">G</span>
-          <span class="tile" style="--r:8deg;--d:0.8s;right:6%;top:2%" aria-hidden="true">H</span>
-          <span class="tile" style="--r:6deg;--d:1.6s;left:-2%;top:52%" aria-hidden="true">O</span>
-          <span class="tile" style="--r:-7deg;--d:2.4s;right:-2%;top:50%" aria-hidden="true">S</span>
-          <span class="tile" style="--r:12deg;--d:3.2s;left:14%;bottom:0" aria-hidden="true">T</span>
+      <div class="hero-scene" aria-hidden="true">
+        <div class="hero-layer hero-sky" data-depth="0.06" data-mouse="6">
+          <div class="hero-wash hero-wash-a"></div>
+          <div class="hero-wash hero-wash-b"></div>
+          <div class="hero-lines"></div>
+        </div>
+        <div class="hero-layer hero-far-word" data-depth="0.14" data-mouse="10">
+          <span>GHOST</span>
+        </div>
+        <div class="hero-layer hero-hills-back" data-depth="0.22" data-mouse="14">
+          <svg viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
+            <path d="M0 190 Q180 95 360 155 T720 120 T1080 165 T1440 110 L1440 320 L0 320 Z"/>
+            <path class="hill-edge" d="M0 190 Q180 95 360 155 T720 120 T1080 165 T1440 110"/>
+          </svg>
+        </div>
+        <div class="hero-layer hero-doodles" data-depth="0.3" data-mouse="18">
+          <svg class="doodle doodle-1" viewBox="0 0 60 76" focusable="false">
+            <path d="M30 8 C42 26 49 38 49 49 C49 61 40 69 30 69 C20 69 11 61 11 49 C11 38 18 26 30 8Z"/>
+          </svg>
+          <span class="doodle-letter dl-1">W</span>
+          <span class="doodle-letter dl-2">O</span>
+          <span class="doodle-letter dl-3">R</span>
+          <span class="doodle-letter dl-4">D</span>
+          <svg class="doodle doodle-2" viewBox="0 0 60 76" focusable="false">
+            <path d="M30 8 C42 26 49 38 49 49 C49 61 40 69 30 69 C20 69 11 61 11 49 C11 38 18 26 30 8Z"/>
+          </svg>
+        </div>
+        <div class="hero-layer hero-hills-mid" data-depth="0.38" data-mouse="22">
+          <svg viewBox="0 0 1440 280" preserveAspectRatio="none" focusable="false">
+            <path d="M0 130 Q220 205 460 120 T940 140 T1440 90 L1440 280 L0 280 Z"/>
+            <path class="hill-edge" d="M0 130 Q220 205 460 120 T940 140 T1440 90"/>
+          </svg>
+        </div>
+        <div class="hero-layer hero-hills-fore" data-depth="0.54" data-mouse="30">
+          <svg viewBox="0 0 1440 220" preserveAspectRatio="none" focusable="false">
+            <path d="M0 100 Q190 40 380 110 T810 85 T1220 115 T1440 65 L1440 220 L0 220 Z"/>
+            <path class="hill-edge" d="M0 100 Q190 40 380 110 T810 85 T1220 115 T1440 65"/>
+          </svg>
+        </div>
+        <div class="hero-motes" id="hero-motes"></div>
+      </div>
+
+      <div class="hero-inner" data-depth="0.46">
+        <div class="hero-art hero-item" style="--i:0" data-depth="0.16" data-mouse="16">
+          <span class="tile" data-slot="0" data-mouse="28" data-depth="0.12" style="--r:-10deg;--d:0s;left:6%;top:6%" aria-hidden="true">G</span>
+          <span class="tile" data-slot="1" data-mouse="34" data-depth="0.22" style="--r:8deg;--d:0.8s;right:6%;top:2%" aria-hidden="true">H</span>
+          <span class="tile" data-slot="2" data-mouse="24" data-depth="0.08" style="--r:6deg;--d:1.6s;left:-2%;top:52%" aria-hidden="true">O</span>
+          <span class="tile" data-slot="3" data-mouse="38" data-depth="0.26" style="--r:-7deg;--d:2.4s;right:-2%;top:50%" aria-hidden="true">S</span>
+          <span class="tile" data-slot="4" data-mouse="32" data-depth="0.18" style="--r:12deg;--d:3.2s;left:14%;bottom:0" aria-hidden="true">T</span>
           <svg id="hero-ghost" class="sketch still" viewBox="40 14 120 160" aria-hidden="true" focusable="false">
             <path class="draw fill" d="M50 160 L50 84 C50 46 75 24 100 24 C125 24 150 46 150 84 L150 160 L132 144 L116 160 L100 144 L84 160 L68 144 Z" pathLength="1"/>
             <g id="hero-eyes" class="eyes">
@@ -79,20 +133,27 @@
             <path class="tear" d="M82 94 C86 100 87 103 82 107 C77 103 78 100 82 94Z"/>
           </svg>
         </div>
-        <h1 class="hero-title hero-item" style="--i:1">Ghosttears</h1>
-        <p class="hero-tag hero-item" style="--i:2">The word game where the last letter costs you a tear.</p>
+        <h1 class="hero-title hero-item" style="--i:1" data-mouse="8">Ghosttears</h1>
+        <p class="hero-tag hero-item" style="--i:2" data-mouse="5">The word game where the last letter costs you a tear.</p>
         <div class="hero-actions hero-item" style="--i:3">
-          <a class="btn" href="templates/waitlist.html">Join the waitlist</a>
-          <a class="btn btn-quiet" href="#scope">How it works</a>
+          <a class="btn magnetic" href="templates/waitlist.html">Join the waitlist</a>
+          <a class="btn btn-quiet magnetic" href="#scope">How it works</a>
         </div>
+      </div>
+
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span>scroll</span>
+        <svg viewBox="0 0 20 26" focusable="false">
+          <path d="M10 2 V21 M4 15 L10 22 L16 15"/>
+        </svg>
       </div>
     </section>
 
-    <!--Pencil filter (gives the drawings a hand-drawn wobble)-->
+    <!--Pencil filter (gives the drawings a hand-drawn wobble; seed cycles in JS for boiling-line charm)-->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+        <filter id="pencil" x="-6%" y="-6%" width="112%" height="112%">
+            <feTurbulence id="pencil-noise" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
     </svg>
 
@@ -100,17 +161,17 @@
     <!--Problem beat-->
     <section id="scariest" class="page">
       <div class="page-inner beat-inner">
-        <p class="beat-kicker reveal">Four letters in. Everyone&rsquo;s smiling.</p>
+        <p class="beat-kicker reveal" data-scrub-words>Four letters in. Everyone&rsquo;s smiling.</p>
         <div class="beat-tiles reveal" aria-hidden="true">
-          <span class="btile" style="--i:0">G</span>
-          <span class="btile" style="--i:1">H</span>
-          <span class="btile" style="--i:2">O</span>
-          <span class="btile" style="--i:3">S</span>
-          <span class="btile btile-last" style="--i:4">T</span>
+          <span class="btile" data-slot="0" style="--i:0">G</span>
+          <span class="btile" data-slot="1" style="--i:1">H</span>
+          <span class="btile" data-slot="2" style="--i:2">O</span>
+          <span class="btile" data-slot="3" style="--i:3">S</span>
+          <span class="btile btile-last" data-slot="4" style="--i:4">T</span>
           <span class="btear"></span>
         </div>
         <h2 class="page-title reveal">The last letter is <span class="mark">the scariest.</span></h2>
-        <p class="lead reveal">Nobody wants to be the one who finishes the word. That&rsquo;s the whole game.</p>
+        <p class="lead reveal" data-scrub-words>Nobody wants to be the one who finishes the word. That&rsquo;s the whole game.</p>
       </div>
     </section>
 
@@ -120,7 +181,7 @@
         <h2 class="page-title reveal">Add a letter. <span class="mark">Don&rsquo;t finish the word.</span></h2>
         <div class="scope-grid">
           <div class="scope-text">
-            <p class="lead reveal">Ghosttears is a mobile word game for 2&ndash;5 players on one phone. Take turns adding letters to a growing word. Complete it and you lose a tear.</p>
+            <p class="lead reveal" data-scrub-words>Ghosttears is a mobile word game for 2&ndash;5 players on one phone. Take turns adding letters to a growing word. Complete it and you lose a tear.</p>
             <ul class="notes">
               <li class="reveal">
                 <h3>Pass the phone</h3>
@@ -256,6 +317,7 @@
         </svg>
               </div>
               <p class="faq-hint"><span id="faq-count">1 / 10</span> &middot; scroll to flip through</p>
+              <div class="faq-dots" id="faq-dots" aria-label="Jump to question"></div>
             </div>
             <div class="mail-stack" id="mail-stack">
 <article class="mail">
@@ -336,9 +398,9 @@
         </svg>
         </div>
         <h2 class="lets-play reveal">Let&rsquo;s <span class="mark">play.</span></h2>
-        <p class="lead reveal">Join the waitlist and be first through the door.</p>
+        <p class="lead reveal" data-scrub-words>Join the waitlist and be first through the door.</p>
         <div class="reveal">
-          <a class="btn" href="templates/waitlist.html">Join the waitlist</a>
+          <a class="btn magnetic" href="templates/waitlist.html">Join the waitlist</a>
         </div>
         <div class="perks reveal">
           <span class="badge100" aria-hidden="true">100</span>

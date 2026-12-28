@@ -1,15 +1,25 @@
 /* =========================================================
-   Sketchbook scroller
-   Each section is a page. Drawings trace themselves in as you
-   scroll (see script/main.js), then fill with colour.
+   Sketchbook scroller — enhanced motion system
+   Smooth inertia scroll state, Firewatch-style hero diorama,
+   nvg8.io-style tile teleport & word scrubbing, boiling pencil
+   lines, and tactile spring micro-interactions.
    ========================================================= */
 
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --paper-warm: #eee9e1;
+}
+
 /* ---------- Pages ---------- */
+main { position: relative; z-index: 5; }
 .page {
-  /* alternate sections get a slightly warmer sheet (the ragged edge is in main.css) */
   position: relative;
+  z-index: 5;
   padding: clamp(3.5rem, 9vh, 6.5rem) 1.25rem;
   scroll-margin-top: 3rem;
+  background: var(--paper);
 }
 .page-inner { max-width: 1040px; margin: 0 auto; }
 
@@ -23,26 +33,46 @@
 }
 .lead { margin: 0 0 2rem; max-width: 34rem; font-size: 1rem; line-height: 1.9; }
 
-/* Highlighter pen behind key words */
+/* Highlighter pen behind key words (scroll-scrubbed via --mark-p) */
 .mark {
-  background: linear-gradient(transparent 58%, var(--pill-active) 58% 92%, transparent 92%) no-repeat;
-  background-size: 0% 100%;
-  transition: background-size 0.9s ease 0.35s;
+  background: linear-gradient(104deg, transparent 0%, transparent 1%, var(--pill-active) 1.5%, var(--pill-active) 98%, transparent 99%) no-repeat 0 78% / var(--mark-p, 0%) 36%;
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+  border-radius: 3px;
+  transition: background-size 0.45s var(--ease-paper);
 }
-.is-in .mark { background-size: 100% 100%; }
+.is-in .mark:not([data-mark-scrub]) { --mark-p: 100%; }
 
-main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
+/* Solid warm sheet so sections cleanly eclipse the hero diorama beneath */
+main > .page:nth-of-type(odd) { background: var(--paper-warm); }
 
-/* ---------- Ribbon: a taped paper strip that slides as you scroll ---------- */
-.ribbon { position: relative; overflow: hidden; padding: 3.4rem 0 3.8rem; }
+/* ---------- Word-by-word scroll-scrubbed text (nvg8.io style) ---------- */
+.js [data-scrub-words] .sw {
+  display: inline;
+  opacity: 0.22;
+  transition: opacity 0.25s linear;
+  will-change: opacity;
+}
+
+/* ---------- Ribbon: velocity-reactive taped paper strip ---------- */
+.ribbon {
+  position: relative;
+  z-index: 6;
+  overflow: hidden;
+  padding: 3.4rem 0 3.8rem;
+  background: var(--paper);
+}
 .ribbon-strip {
   position: relative;
-  width: 108%;
-  margin: 0 -4%;
+  width: 112%;
+  margin: 0 -6%;
   rotate: -1.6deg;
   background: var(--wash-yellow);
   border-block: 2px solid var(--ink);
-  box-shadow: 0 4px 0 rgba(17, 17, 17, 0.12);
+  box-shadow: 0 5px 0 rgba(17, 17, 17, 0.12);
+  transform: skewX(var(--rib-skew, 0deg)) rotate(var(--rib-tilt, 0deg));
+  transform-origin: center;
+  will-change: transform;
 }
 .ribbon-clip { overflow: hidden; padding: 0.95rem 0; }
 .ribbon-track { display: flex; justify-content: center; }
@@ -78,17 +108,17 @@ main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
   box-shadow: 0 1px 2px rgba(17, 17, 17, 0.18);
   clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
 }
-.ribbon-strip::before { left: 3.5%; translate: 0 -50%; rotate: -14deg; }
-.ribbon-strip::after { right: 3.5%; translate: 0 -50%; rotate: 11deg; }
+.ribbon-strip::before { left: 4.5%; translate: 0 -50%; rotate: -14deg; }
+.ribbon-strip::after { right: 4.5%; translate: 0 -50%; rotate: 11deg; }
 
-/* ---------- Text reveal ---------- */
+/* ---------- Text reveal (crisp expo easing + gentle scale) ---------- */
 .js .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.75s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
   transition-delay: var(--d, 0s);
 }
-.js .reveal.is-in { opacity: 1; transform: none; }
+.js .reveal.is-in { opacity: 1; transform: translate3d(0, 0, 0); }
 
 /* ---------- Scope ---------- */
 .scope-grid {
@@ -97,7 +127,11 @@ main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
   gap: 3rem;
   align-items: center;
 }
-.scope-art { width: min(100%, 290px); margin: 0 auto; }
+.scope-art {
+  width: min(100%, 290px);
+  margin: 0 auto;
+  will-change: transform;
+}
 .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; }
 .notes li { padding-left: 1.6rem; position: relative; }
 .notes li::before {
@@ -110,24 +144,62 @@ main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
   border: 2px solid var(--ink);
   border-radius: 55% 45% 50% 50% / 50% 55% 45% 50%;
   background: var(--pill-bg);
+  transition: transform 0.4s var(--ease-spring), background 0.3s ease;
 }
+.notes li:nth-child(1) { --d: 0.05s; }
+.notes li:nth-child(2) { --d: 0.14s; }
+.notes li:nth-child(3) { --d: 0.23s; }
+.notes li:hover::before { transform: scale(1.25) rotate(12deg); background: var(--wash-blue); }
 .notes h3, .panel h3 { margin: 0 0 0.35rem; font-size: 1.05rem; font-weight: 400; }
 .notes p, .panel p { margin: 0; font-size: 0.9rem; line-height: 1.8; }
 
-/* ---------- Gameplay ---------- */
-.gameplay-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+/* ---------- Gameplay (3D perspective tilt + replayable card art) ---------- */
+.gameplay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  perspective: 1100px;
+}
 .panel {
+  position: relative;
   padding: 1.25rem 1.25rem 1.5rem;
   background: var(--sheet);
   border: 2px solid var(--ink);
   border-radius: 18px 6px 20px 8px / 8px 20px 6px 18px;
   box-shadow: 4px 5px 0 rgba(17, 17, 17, 0.12);
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)) rotate(var(--base-rot, 0deg));
+  transition: transform 0.45s var(--ease-paper), box-shadow 0.35s var(--ease-paper);
+  will-change: transform;
 }
-.panel:nth-child(odd) { rotate: -0.6deg; }
-.panel:nth-child(even) { rotate: 0.6deg; }
-.panel-art { width: min(100%, 300px); margin: 0 auto 1rem; }
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 20%), rgba(229, 223, 169, 0.28), transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.panel:nth-child(odd) { --base-rot: -0.7deg; }
+.panel:nth-child(even) { --base-rot: 0.7deg; }
+.panel-art {
+  width: min(100%, 300px);
+  margin: 0 auto 1rem;
+  transform: translateZ(18px);
+}
+@media (hover: hover) {
+  .panel:hover {
+    --lift: -6px;
+    --base-rot: 0deg;
+    box-shadow: 8px 14px 0 rgba(17, 17, 17, 0.14);
+    transition: transform 0.14s ease-out, box-shadow 0.3s var(--ease-paper);
+  }
+  .panel:hover::after { opacity: 1; }
+}
 
-/* ---------- FAQ: papers stacked on the right ---------- */
+/* ---------- FAQ: papers stacked on the right + clickable chapter ticks ---------- */
 .faq-grid {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
@@ -141,16 +213,39 @@ main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
 .faq-art { width: 90px; margin-bottom: 1.5rem; }
 .faq-hint { margin: 0; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--cta-bg); }
 
+.faq-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-top: 1rem;
+}
+.faq-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  cursor: var(--hand, pointer);
+  transition: width 0.38s var(--ease-spring), background 0.25s ease, transform 0.25s var(--ease-spring);
+}
+.faq-dot:hover { transform: scale(1.2); background: var(--pill-active); }
+.faq-dot.is-active {
+  width: 24px;
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+}
+.faq-dot:focus-visible { outline: 2px solid var(--cta-bg); outline-offset: 2px; }
+
 .mail-stack { display: grid; gap: 1rem; width: min(100%, 480px); justify-self: end; }
 .mail {
   position: relative;
   padding: 1.4rem 1.5rem 1.5rem;
   background-color: var(--sheet);
-  /* faint ruled lines, like notepaper */
   background-image: repeating-linear-gradient(to bottom, transparent 0 27px, rgba(17, 17, 17, 0.07) 27px 28px);
   border: 2px solid var(--ink);
   border-radius: 14px 5px 16px 6px / 6px 16px 5px 14px;
-  box-shadow: 4px 5px 0 rgba(17, 17, 17, 0.12);
+  box-shadow: 4px 6px 0 rgba(17, 17, 17, 0.12);
 }
 .mail h3 { margin: 0 3rem 0.7rem 0; font-size: 1.1rem; font-weight: 400; line-height: 1.6; color: var(--cta-bg); }
 .mail p { margin: 0; font-size: 0.9rem; line-height: 1.9; }
@@ -171,7 +266,7 @@ main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
 
 /* Scroll-driven stack (switched on by script/main.js; plain list otherwise) */
 .faq-stack.page { padding: 0; }
-.faq-stack .faq-scroll { height: calc(100vh + (var(--n, 6) - 1) * 55vh); }
+.faq-stack .faq-scroll { height: calc(100vh + (var(--n, 6) - 1) * 48vh); }
 .faq-stack .faq-sticky {
   position: sticky;
   top: 0;
@@ -189,7 +284,7 @@ main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
   height: 100%;
   overflow: hidden;
   pointer-events: none;
-  will-change: transform;
+  will-change: transform, opacity;
 }
 .faq-stack .mail.is-top { pointer-events: auto; }
 
@@ -204,7 +299,6 @@ main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
   line-height: 1.15;
   text-transform: uppercase;
   color: var(--cta-bg);
-  /* the font has no bold, so thicken the letters with an outline */
   -webkit-text-stroke: 2px var(--cta-bg);
   paint-order: stroke fill;
 }
@@ -219,7 +313,9 @@ main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
   border-radius: 18px 6px 20px 8px / 8px 20px 6px 18px;
   box-shadow: 4px 5px 0 rgba(17, 17, 17, 0.12);
   rotate: -0.5deg;
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease;
 }
+.perks:hover { transform: translateY(-3px) rotate(0deg); box-shadow: 6px 9px 0 rgba(17, 17, 17, 0.14); }
 .perks h3 { margin: 0 0 0.9rem; font-size: 1.05rem; font-weight: 400; color: var(--cta-bg); }
 .perks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
 .perks li { position: relative; padding-left: 1.9rem; font-size: 0.9rem; line-height: 1.7; }
@@ -237,7 +333,6 @@ main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
 
 /* ---------- The drawings ---------- */
 .sketch { display: block; width: 100%; height: auto; overflow: visible; filter: url(#pencil); }
-
 .sketch path {
   fill: none;
   stroke: var(--ink);
@@ -252,8 +347,6 @@ main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
   font-family: var(--font);
   font-weight: 400;
 }
-
-/* Colour washes (a shape with .fill gets colour once it is drawn) */
 .sketch .fill { fill: var(--sheet); }
 .sketch .blue { fill: var(--wash-blue); }
 .sketch .yellow { fill: var(--wash-yellow); }
@@ -262,24 +355,21 @@ main > .page:nth-of-type(odd) { background: rgba(150, 110, 50, 0.085); }
 .sketch path.red { stroke: var(--red); }
 .sketch text.red { fill: var(--red); }
 
-/* Start hidden only when JS is running, so the page still works without it */
 .js .sketch .draw { stroke-dasharray: 1; stroke-dashoffset: 1; stroke-opacity: 0; }
 .js .sketch .fill,
 .js .sketch .lbl { fill-opacity: 0; }
 
-/* Drawings that trace themselves on a timer (not scroll), e.g. the thank-you ghost */
 @keyframes trace { from { stroke-dashoffset: 1; stroke-opacity: 1; } to { stroke-dashoffset: 0; stroke-opacity: 1; } }
 @keyframes wash { to { fill-opacity: 1; } }
-.js .sketch.auto .draw { animation: trace 0.6s ease forwards; animation-delay: var(--t, 0s); }
+.js .sketch.auto .draw { animation: trace 0.6s var(--ease-paper) forwards; animation-delay: var(--t, 0s); }
 .js .sketch.auto .fill,
-.js .sketch.auto .lbl { animation: wash 0.6s ease forwards; animation-delay: var(--tf, 1.6s); }
+.js .sketch.auto .lbl { animation: wash 0.55s var(--ease-paper) forwards; animation-delay: var(--tf, 1.5s); }
 
-/* Drawings that are always fully drawn (the hero ghost) */
 .js .sketch.still .draw { stroke-dasharray: none; stroke-dashoffset: 0; stroke-opacity: 1; }
 .js .sketch.still .fill,
 .js .sketch.still .lbl { fill-opacity: 1; }
 
-/* ---------- Loader ---------- */
+/* ---------- Loader (with smooth FLIP morph into #hero-ghost) ---------- */
 html.loading { overflow: hidden; }
 .loader {
   position: fixed;
@@ -289,38 +379,195 @@ html.loading { overflow: hidden; }
   align-items: center;
   justify-content: center;
   background: var(--paper);
-  transition: opacity 0.5s ease, visibility 0.5s;
+  transition: opacity 0.6s var(--ease-paper), visibility 0.6s;
 }
-.js .loader { display: flex; animation: loader-out 0.5s ease 4.5s forwards; } /* safety: leaves even if the script fails */
+.js .loader { display: flex; animation: loader-out 0.5s ease 4.8s forwards; }
 .no-loader .loader { display: none; }
+.loader.is-leaving { background: transparent; pointer-events: none; transition: background 0.55s var(--ease-paper); }
+.loader.is-leaving .loader-word,
+.loader.is-leaving .loader-log,
+.loader.is-leaving .loader-pct { opacity: 0; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.35s var(--ease-paper); }
 .loader.is-done { opacity: 0; visibility: hidden; }
 @keyframes loader-out { to { opacity: 0; visibility: hidden; } }
 .loader-inner { display: grid; justify-items: center; gap: 1rem; }
-.loader .sketch { width: 130px; }
-.loader-word { margin: 0; font-size: 1.25rem; color: var(--cta-bg); animation: fade-in 0.8s ease 1s both; }
-
-/* Loader status line */
+.loader .sketch { width: 130px; will-change: transform; }
+.loader-word { margin: 0; font-size: 1.25rem; color: var(--cta-bg); animation: fade-in 0.8s var(--ease-paper) 0.8s both; }
 .loader-log { list-style: none; text-align: center; margin: 0.35rem 0 0; padding: 0; min-height: 1.6em; font-size: 0.85rem; line-height: 1.6; color: var(--ink); }
-.loader-log li { opacity: 0; white-space: nowrap; animation: log-in 0.25s ease var(--l) both; }
+.loader-log li { opacity: 0; white-space: nowrap; animation: log-in 0.25s var(--ease-paper) var(--l) both; }
 .loader-log span { opacity: 0.8; }
 .loader-pct { margin: 0; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--cta-bg); font-variant-numeric: tabular-nums; }
 @keyframes log-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (max-width: 480px) { .loader-log { font-size: 0.78rem; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero: Firewatch-style multi-plane parallax diorama ---------- */
 #hero {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: calc(100vh - 5rem);
-  padding: 0.5rem 1.25rem 3.5rem;
+  padding: 0.5rem 1.25rem 5.5rem;
   text-align: center;
+  overflow: hidden;
 }
-.hero-inner { display: flex; flex-direction: column; align-items: center; }
-.hero-art { position: relative; width: min(100%, 380px); height: 250px; margin-bottom: 1.5rem; }
-.hero-art .sketch { position: absolute; left: 50%; top: 0; width: 170px; translate: -50% 0; animation: bob 5s ease-in-out infinite; }
-.eyes { transition: transform 0.12s ease-out; }
+.hero-scene {
+  position: absolute;
+  inset: -6% 0 -2% 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Layer 0: warm sunlit paper sky + faint notebook lines */
+.hero-sky {
+  background: radial-gradient(ellipse 80% 55% at 50% 24%, #fffaf0 0%, rgba(246, 244, 241, 0) 75%);
+}
+.hero-wash {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.55;
+}
+.hero-wash-a {
+  width: clamp(260px, 46vw, 620px);
+  height: clamp(200px, 34vw, 420px);
+  top: 4%;
+  left: 6%;
+  background: radial-gradient(circle, rgba(229, 223, 169, 0.85), transparent 70%);
+}
+.hero-wash-b {
+  width: clamp(240px, 40vw, 540px);
+  height: clamp(190px, 30vw, 380px);
+  top: 12%;
+  right: 4%;
+  background: radial-gradient(circle, rgba(207, 227, 245, 0.72), transparent 70%);
+}
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 47px,
+    rgba(112, 64, 45, 0.08) 47px 48px
+  );
+}
+
+/* Layer 1: oversized faint watermark word behind hills */
+.hero-far-word {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: clamp(2rem, 11vh, 6rem);
+}
+.hero-far-word span {
+  font-size: clamp(6rem, 24vw, 19rem);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: rgba(112, 64, 45, 0.055);
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Layers 2–4: layered sketchy hills (atmospheric perspective) */
+.hero-hills-back svg,
+.hero-hills-mid svg,
+.hero-hills-fore svg {
+  position: absolute;
+  left: -4%;
+  bottom: -2%;
+  width: 108%;
+  height: auto;
+  overflow: visible;
+}
+.hero-hills-back svg { height: clamp(170px, 34vh, 300px); }
+.hero-hills-back path { fill: rgba(207, 227, 245, 0.42); stroke: none; }
+.hero-hills-back .hill-edge { fill: none; stroke: rgba(17, 17, 17, 0.14); stroke-width: 2; }
+
+.hero-hills-mid svg { height: clamp(135px, 26vh, 235px); }
+.hero-hills-mid path { fill: rgba(229, 223, 169, 0.56); stroke: none; }
+.hero-hills-mid .hill-edge { fill: none; stroke: rgba(17, 17, 17, 0.22); stroke-width: 2.2; }
+
+.hero-hills-fore svg { height: clamp(90px, 18vh, 165px); bottom: -4%; }
+.hero-hills-fore path { fill: rgba(224, 212, 188, 0.85); stroke: none; }
+.hero-hills-fore .hill-edge { fill: none; stroke: rgba(17, 17, 17, 0.34); stroke-width: 2.4; }
+
+/* Faint floating sketchbook doodles & letters between ridge planes */
+.hero-doodles .doodle,
+.hero-doodles .doodle-letter {
+  position: absolute;
+  opacity: 0.35;
+}
+.hero-doodles .doodle {
+  width: 26px;
+  fill: var(--wash-blue);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+.hero-doodles .doodle-1 { left: 14%; top: 30%; rotate: -14deg; }
+.hero-doodles .doodle-2 { right: 16%; top: 38%; width: 22px; rotate: 16deg; }
+.hero-doodles .doodle-letter {
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem);
+  color: rgba(112, 64, 45, 0.22);
+}
+.dl-1 { left: 9%; top: 56%; rotate: -18deg; }
+.dl-2 { left: 22%; top: 18%; rotate: 11deg; }
+.dl-3 { right: 11%; top: 22%; rotate: -9deg; }
+.dl-4 { right: 20%; top: 58%; rotate: 15deg; }
+
+/* Tiny ambient ink/dust motes drifting slowly */
+.hero-motes {
+  position: absolute;
+  inset: 0;
+}
+.hero-mote {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cta-bg);
+  opacity: 0.14;
+  animation: mote-drift var(--dur, 14s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+@keyframes mote-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--dx, 18px), var(--dy, -26px), 0); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+.hero-art {
+  position: relative;
+  width: min(100%, 380px);
+  height: 250px;
+  margin-bottom: 1.5rem;
+  will-change: transform;
+}
+.hero-art .sketch {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 170px;
+  translate: -50% 0;
+  animation: breath 5.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.hero-ghost-hiding { opacity: 0 !important; }
+.eyes { transition: transform 0.16s ease-out; }
 .sketch .tear {
   fill: var(--wash-blue);
   transform-box: fill-box;
@@ -333,7 +580,10 @@ html.loading { overflow: hidden; }
   70% { transform: translateY(46px); opacity: 1; }
   100% { transform: translateY(58px); opacity: 0; }
 }
-@keyframes bob { 50% { translate: -50% -8px; } }
+@keyframes breath {
+  0%, 100% { transform: scale(1, 1) translateY(0); }
+  50% { transform: scale(1.025, 0.985) translateY(-5px); }
+}
 
 .tile {
   position: absolute;
@@ -345,13 +595,13 @@ html.loading { overflow: hidden; }
   background: var(--wash-yellow);
   border: 2px solid var(--ink);
   border-radius: 8px;
-  box-shadow: 2px 3px 0 rgba(17, 17, 17, 0.12);
+  box-shadow: 2px 3px 0 rgba(17, 17, 17, 0.14);
   rotate: var(--r, 0deg);
-  animation: float 5s ease-in-out infinite;
-  animation-delay: var(--d, 0s);
+  will-change: transform, opacity;
+  transition: box-shadow 0.25s ease;
 }
-@keyframes float { 50% { translate: 0 -10px; } }
-/* Candy colours: each tile keeps its colour when it swaps places (see the tile shuffle in script/main.js) */
+.tile.is-bridged { opacity: 0 !important; }
+/* Candy colours: each tile keeps its colour when it swaps places */
 .hero-art .tile:nth-of-type(2n) { background: var(--wash-blue); }
 .hero-art .tile:nth-of-type(3n) { background: var(--wash-red); }
 
@@ -363,34 +613,118 @@ html.loading { overflow: hidden; }
   color: var(--cta-bg);
   -webkit-text-stroke: 2px var(--cta-bg);
   paint-order: stroke fill;
+  will-change: transform;
 }
-.hero-tag { margin: 0 0 2rem; max-width: 30rem; font-size: 1rem; line-height: 1.9; }
+.hero-tag {
+  margin: 0 0 2rem;
+  max-width: 30rem;
+  font-size: 1rem;
+  line-height: 1.9;
+  will-change: transform;
+}
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
 
+/* Narrative scroll cue (nvg8.io style) */
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cta-bg);
+  opacity: 0.72;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.hero-scroll-cue svg {
+  width: 16px;
+  height: 22px;
+  fill: none;
+  stroke: var(--cta-bg);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: cue-bounce 2s var(--ease-paper) infinite;
+}
+@keyframes cue-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
 /* Entrance after the loader */
-.hero-in .hero-item { animation: rise 0.8s ease both; animation-delay: calc(var(--i, 0) * 0.14s); }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero-in .hero-item { animation: rise 0.9s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 0.11s); }
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* ---------- Flying Tile Teleport Layer (Hero -> #scariest) ---------- */
+.bridge-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bridge-tile {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 4px 6px 0 rgba(17, 17, 17, 0.16);
+  font-family: var(--font);
+  line-height: 1;
+  transform-origin: center;
+  will-change: transform, opacity;
+  opacity: 0;
+}
 
 /* ---------- Extra motion ---------- */
-/* Scope: tears that fall as you scroll, and a counter */
-.sketch path.tear-n { transform-box: fill-box; transition: transform 0.55s ease-in, opacity 0.55s ease-in; }
-.sketch path.tear-n.gone { transform: translateY(48px); opacity: 0; }
-.tear-count { margin: 0 0 0.75rem; text-align: center; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--cta-bg); }
+/* Scope: continuous tears falling on scroll + bouncing counter */
+.sketch path.tear-n { transform-box: fill-box; will-change: transform, opacity; }
+.tear-count {
+  margin: 0 0 0.75rem;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--cta-bg);
+  transition: transform 0.25s var(--ease-spring);
+}
+.tear-count.is-bump { animation: count-bump 0.35s var(--ease-spring); }
+@keyframes count-bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.2) rotate(-2deg); color: var(--red); }
+  100% { transform: scale(1); }
+}
 
-/* Gameplay: each card plays a little loop once it has finished drawing */
+/* Gameplay: each card plays a little loop once drawn, and replays on hover */
 .sketch .pulse, .sketch .bounce, .sketch .slam, .sketch .pop { transform-box: fill-box; transform-origin: center; }
 .sketch.done .pulse { animation: pulse 1.8s ease-in-out infinite; }
 .sketch.done .bounce { animation: nudge 1.2s ease-in-out infinite; }
-.sketch.done .slam { animation: slam 0.5s ease-out; }
-.sketch.done .pop { animation: pop 0.6s ease-out 0.15s both; }
+.sketch.done .slam { animation: slam 0.55s var(--ease-spring); }
+.sketch.done .pop { animation: pop 0.65s var(--ease-spring) 0.1s both; }
+.panel.is-replay .sketch .slam { animation: slam-r 0.5s var(--ease-spring); }
+.panel.is-replay .sketch .pop { animation: pop-r 0.55s var(--ease-spring); }
+.panel.is-replay .sketch .bounce { animation: nudge-r 0.5s var(--ease-spring); }
+.panel.is-replay .sketch .pulse { animation: pulse-r 0.55s var(--ease-spring); }
+
 @keyframes pulse { 50% { transform: scale(1.05); } }
+@keyframes pulse-r { 0% { transform: scale(1); } 45% { transform: scale(1.09); } 100% { transform: scale(1); } }
 @keyframes nudge { 50% { transform: translateY(-6px); } }
-@keyframes slam { 0% { transform: scale(1.7); } 60% { transform: scale(0.94); } 100% { transform: scale(1); } }
+@keyframes nudge-r { 0% { transform: translateY(0); } 40% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+@keyframes slam { 0% { transform: scale(1.75); } 60% { transform: scale(0.93); } 100% { transform: scale(1); } }
+@keyframes slam-r { 0% { transform: scale(1.55); } 60% { transform: scale(0.92); } 100% { transform: scale(1); } }
 @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
-@media (hover: hover) {
-  .panel { transition: rotate 0.25s ease, translate 0.25s ease, box-shadow 0.25s ease; }
-  .panel:hover { rotate: 0deg; translate: 0 -5px; box-shadow: 6px 9px 0 rgba(17, 17, 17, 0.14); }
-}
+@keyframes pop-r { 0% { transform: scale(0.5); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
 
 /* FAQ: a paper clip on every sheet (red on the last one) */
 .mail::before {
@@ -407,9 +741,8 @@ html.loading { overflow: hidden; }
 }
 .mail:last-child::before { border-color: var(--red); }
 
-/* Waitlist (home): floating bubble, stamped "100", one wiggle on the button */
-.waitlist-art .sketch { animation: bob-y 3.5s ease-in-out infinite; }
-@keyframes bob-y { 50% { transform: translateY(-8px); } }
+/* Waitlist (home): subtle breathing ghost, stamped "100", snappy CTA wiggle */
+.waitlist-art .sketch { animation: breath 4.4s ease-in-out infinite; transform-origin: center bottom; }
 .perks { position: relative; }
 .badge100 {
   position: absolute;
@@ -427,9 +760,9 @@ html.loading { overflow: hidden; }
   rotate: 12deg;
 }
 .js .perks:not(.is-in) .badge100 { opacity: 0; }
-.perks.is-in .badge100 { animation: stamp 0.55s ease-out 0.5s both; }
+.perks.is-in .badge100 { animation: stamp 0.6s var(--ease-spring) 0.4s both; }
 @keyframes stamp { 0% { transform: scale(2.4); opacity: 0; } 70% { transform: scale(0.92); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-.waitlist-inner .reveal.is-in .btn { animation: wiggle 0.7s ease 1s 1; }
+.waitlist-inner .reveal.is-in .btn { animation: wiggle 0.7s var(--ease-paper) 0.9s 1; }
 @keyframes wiggle { 20% { rotate: -3deg; } 40% { rotate: 3deg; } 60% { rotate: -2deg; } 80% { rotate: 2deg; } 100% { rotate: 0deg; } }
 
 /* ---------- Problem beat: "the last letter is the scariest" ---------- */
@@ -450,6 +783,7 @@ html.loading { overflow: hidden; }
   box-shadow: 2px 3px 0 rgba(17, 17, 17, 0.12);
   rotate: var(--r, 0deg);
 }
+.btile.is-bridged { opacity: 0 !important; }
 .btile:nth-child(2) { --r: -3deg; }
 .btile:nth-child(3) { --r: 2deg; }
 .btile:nth-child(4) { --r: -2deg; }
@@ -466,9 +800,14 @@ html.loading { overflow: hidden; }
   opacity: 0;
 }
 .js .beat-tiles .btile { opacity: 0; }
-.js .beat-tiles.is-in .btile { animation: btile-in 0.5s ease both; animation-delay: calc(var(--i) * 0.14s + 0.2s); }
-.js .beat-tiles.is-in .btile-last { animation: btile-in 0.5s ease 0.9s both, btile-shake 2.4s ease 1.6s infinite; }
-.beat-tiles.is-in .btear { animation: btear-fall 2.4s ease-in 1.6s infinite; }
+.js .beat-tiles.is-in .btile { animation: btile-in 0.55s var(--ease-spring) both; animation-delay: calc(var(--i) * 0.1s + 0.1s); }
+.js .beat-tiles.is-in .btile-last { animation: btile-in 0.55s var(--ease-spring) 0.5s both, btile-shake 2.4s ease 1.4s infinite; }
+.beat-tiles.is-in .btear { animation: btear-fall 2.4s ease-in 1.4s infinite; }
+/* When bridge finishes landing the tiles, show them settled with no re-drop */
+.js .beat-tiles.has-landed .btile { opacity: 1; animation: none; }
+.js .beat-tiles.has-landed .btile-last { opacity: 1; animation: btile-shake 2.4s ease infinite; }
+.js .beat-tiles.has-landed .btear { animation: btear-fall 2.4s ease-in infinite; }
+
 @keyframes btile-in { from { opacity: 0; transform: translateY(-26px) rotate(-8deg); } to { opacity: 1; transform: none; } }
 @keyframes btile-shake { 0%, 30%, 100% { translate: 0 0; } 5% { translate: -3px 0; } 10% { translate: 3px 0; } 15% { translate: -3px 0; } 20% { translate: 3px 0; } 25% { translate: -2px 0; } }
 @keyframes btear-fall {
@@ -478,8 +817,8 @@ html.loading { overflow: hidden; }
   100% { opacity: 0; transform: translateY(36px); }
 }
 
-/* ---------- Founding player card (flips on tap) ---------- */
-.badge-wrap { margin-top: 2.4rem; perspective: 900px; display: grid; justify-items: center; gap: 0.8rem; }
+/* ---------- Founding player card (3D tilt + spring flip on tap) ---------- */
+.badge-wrap { margin-top: 2.4rem; perspective: 1000px; display: grid; justify-items: center; gap: 0.8rem; }
 .badge-card {
   position: relative;
   width: 220px;
@@ -492,9 +831,11 @@ html.loading { overflow: hidden; }
   cursor: var(--hand, pointer);
   rotate: 2deg;
   transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+  transform: rotateX(var(--brx, 0deg)) rotateY(var(--bry, 0deg));
+  transition: transform 0.72s cubic-bezier(0.3, 1.32, 0.5, 1);
 }
-.badge-card.is-flipped { transform: rotateY(180deg); }
+.badge-card.is-tilting { transition: transform 0.12s ease-out; }
+.badge-card.is-flipped { transform: rotateX(var(--brx, 0deg)) rotateY(calc(180deg + var(--bry, 0deg))); }
 .badge-card:focus-visible { outline: 3px solid var(--cta-bg); outline-offset: 6px; }
 .badge-face {
   position: absolute;
@@ -524,7 +865,9 @@ html.loading { overflow: hidden; }
   border: 4px double var(--red);
   border-radius: 50%;
   rotate: -8deg;
+  transition: transform 0.45s var(--ease-spring);
 }
+.badge-card:hover .badge-seal { transform: scale(1.06) rotate(4deg); }
 .badge-face h3 { margin: 0; font-size: 1.1rem; font-weight: 400; color: var(--cta-bg); }
 .badge-face p { margin: 0; font-size: 0.85rem; line-height: 1.7; }
 .badge-hint { font-size: 0.75rem !important; letter-spacing: 0.04em; opacity: 0.6; }
@@ -533,22 +876,21 @@ html.loading { overflow: hidden; }
 .badge-ghost circle { fill: var(--ink); }
 .badge-note { margin: 0; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--cta-bg); }
 
-/* Reduced motion: show everything, no movement */
+/* ---------- Reduced motion: show everything cleanly, zero movement ---------- */
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .mark { background-size: 100% 100%; transition: none; }
+  .js [data-scrub-words] .sw { opacity: 1 !important; transition: none; }
+  .mark { --mark-p: 100% !important; transition: none; }
   .js .sketch.auto .draw { animation: none; stroke-dashoffset: 0; stroke-opacity: 1; }
   .js .sketch.auto .fill, .js .sketch.auto .lbl { animation: none; fill-opacity: 1; }
-  .tile, .hero-art .sketch, .sketch .tear, .hero-in .hero-item { animation: none; }
-  .loader { display: none !important; }
+  .tile, .hero-art .sketch, .sketch .tear, .hero-in .hero-item, .hero-mote, .hero-scroll-cue svg { animation: none; }
+  .loader, .bridge-layer { display: none !important; }
   .sketch.done .pulse, .sketch.done .bounce, .sketch.done .slam, .sketch.done .pop,
   .waitlist-art .sketch, .perks.is-in .badge100, .waitlist-inner .reveal.is-in .btn { animation: none; }
   .js .perks .badge100 { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
   .js .beat-tiles .btile { opacity: 1; }
-  .js .beat-tiles.is-in .btile, .js .beat-tiles.is-in .btile-last, .beat-tiles.is-in .btear { animation: none; }
+  .js .beat-tiles.is-in .btile, .js .beat-tiles.is-in .btile-last, .js .beat-tiles.is-in .btear { animation: none; }
   .btear { opacity: 1; transform: translateY(14px); }
-  .badge-card { transition: none; }
+  .badge-card, .panel, .btn, .nav-cta, .faq-dot { transition: none; transform: none; }
+  .logo-ring-fill { stroke-dashoffset: 0; }
 }

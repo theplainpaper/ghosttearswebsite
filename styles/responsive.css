@@ -6,17 +6,26 @@
   .faq-grid { grid-template-columns: 1fr; gap: 1.25rem; }
   .faq-intro .page-title { max-width: none; margin-bottom: 0.75rem; font-size: clamp(1.6rem, 6vw, 2.2rem); }
   .faq-art { display: none; }
+  .faq-dots { margin-top: 0.65rem; }
   .mail-stack { justify-self: center; }
   .faq-stack .faq-sticky { align-items: flex-start; padding-top: 5rem; }
   .faq-stack .mail-stack { height: 220px; }
+  .hero-doodles .doodle-letter { font-size: 1.3rem; opacity: 0.24; }
+  .hero-far-word span { font-size: clamp(4.8rem, 26vw, 8.5rem); }
 }
 
 @media (max-width: 520px) {
   :root { --nav-height: 44px; --nav-gap: 8px; }
   .site-header { padding-top: 1.25rem; }
   .page { padding-left: 1rem; padding-right: 1rem; }
+  #hero { padding-bottom: 4.5rem; }
   .hero-art { height: 215px; }
   .hero-art .sketch { width: 140px; }
+  .hero-hills-back svg { height: 145px; }
+  .hero-hills-mid svg { height: 115px; }
+  .hero-hills-fore svg { height: 80px; }
+  .hero-doodles .doodle { display: none; }
+  .hero-scroll-cue { bottom: 0.9rem; }
   .hero-actions .btn { width: 100%; }
   .waitlist-inner .btn { width: 100%; }
   .wl-card { padding: 1.5rem 1.25rem; }
@@ -25,5 +34,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-indicator, .logo, .nav-cta { transition: none; }
+  .nav-indicator, .logo, .nav-cta, .logo-eyes, .socials a { transition: none; }
 }

@@ -23,4 +23,4 @@ I'll use formpree for this unless for this unless there is a reason to use anoth
 
 ##Supabase ingeration -- On hold -- Waiting
 
-##Error: The dark theme taking out the site has remerge
+##Gwt specific responsibility corrections

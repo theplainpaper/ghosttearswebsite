@@ -36,3 +36,8 @@
 @media (prefers-reduced-motion: reduce) {
   .nav-indicator, .logo, .nav-cta, .logo-eyes, .socials a { transition: none; }
 }
+/* small phones: keep the navbar off the screen edges */
+@media (max-width: 420px) {
+  .navbar { gap: 0.35rem; }
+  .nav-link, .nav-cta { padding: 0 0.55rem; font-size: 0.82rem; }
+}

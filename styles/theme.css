@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light; /* always light, whatever the browser theme */
+  color-scheme: only light; /* always light, whatever the browser theme */
   --paper: #f6f4f1;
   --logo-bg: #e5dfa9;
   --pill-bg: #e6dea6;

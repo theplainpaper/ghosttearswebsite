@@ -3,7 +3,7 @@
 *::after { box-sizing: border-box; }
 
 html {
-  color-scheme: light;
+  color-scheme: only light;
   background: var(--paper);
 }
 

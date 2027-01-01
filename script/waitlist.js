@@ -275,7 +275,7 @@
         stamp.style.opacity = 1; stamp.style.transform = "rotate(-4deg)";   // already stamped
         mark.style.opacity = 0.88; mark.style.transform = "rotate(-10deg)"; // and postmarked
         await slide([{ transform: "translateX(115vw) rotate(14deg)" }, { transform: "rotate(-1.5deg)" }]);
-        scene.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+        scene.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: scene.offsetHeight > window.innerHeight * 0.7 ? "start" : "center" });
       } else {
         await slide([{ transform: "rotate(-1.5deg)" }, { transform: "translateX(115vw) rotate(14deg)" }]);
         scene.hidden = true;
@@ -333,6 +333,14 @@
       next.textContent = "Submit";
     }
   });
+
+  // When the on-screen keyboard shrinks the view, keep Back / Next in sight
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", () => {
+      if (!form.contains(document.activeElement) || !document.activeElement.matches("input")) return;
+      form.querySelector(".wl-actions").scrollIntoView({ block: "nearest" });
+    });
+  }
 
   show(0, false);
 })();

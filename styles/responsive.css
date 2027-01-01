@@ -8,8 +8,6 @@
   .faq-art { display: none; }
   .faq-dots { margin-top: 0.65rem; }
   .mail-stack { justify-self: center; }
-  .faq-stack .faq-sticky { align-items: flex-start; padding-top: 5rem; }
-  .faq-stack .mail-stack { height: 220px; }
   .hero-doodles .doodle-letter { font-size: 1.3rem; opacity: 0.24; }
   .hero-far-word span { font-size: clamp(4.8rem, 26vw, 8.5rem); }
 }
@@ -171,3 +169,62 @@
   #scope .scope-art { width: min(100%, 200px); }
   #scope .lead { font-size: 0.95rem; }
 }
+
+/* ---------- FAQ: accordion on small screens, plain list without the deck ---------- */
+.faq-page:not(.faq-stack) :is(.faq-hint, .faq-dots) { display: none; }
+.faq-acc .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 640px; }
+.faq-acc .faq-art { display: none; }
+.faq-acc .mail-stack { width: 100%; justify-self: stretch; gap: 0.75rem; }
+.faq-acc .mail { padding: 0; background-image: none; }
+.faq-acc .mail::after { display: none; }
+.faq-acc .mail h3 { margin: 0; font-size: 1rem; }
+.faq-acc .mail p { padding: 0 1rem 1rem; line-height: 1.7; }
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.faq-q::after { content: "+"; flex: none; font-size: 1.4rem; line-height: 1; }
+.faq-q[aria-expanded="true"]::after { content: "\2212"; }
+.faq-q:focus-visible { outline: 3px solid var(--cta-bg); outline-offset: -3px; }
+
+/* bigger tap area around the deck's dots, without changing how they look */
+.faq-dot { position: relative; }
+.faq-dot::before { content: ""; position: absolute; inset: -12px -4px; }
+
+.faq-acc .mail::before { left: auto; right: 2.75rem; height: 20px; }
+
+/* ---------- Waitlist: long names and emails wrap instead of clipping ---------- */
+.pc-msg { min-width: 0; overflow: visible; overflow-wrap: anywhere; }
+.wl-done h2 { overflow-wrap: anywhere; }
+
+/* ---------- Waitlist on phones ---------- */
+@media (max-width: 520px) {
+  .site-header-back { padding: 2.75rem 1rem 0.5rem; }
+  .wl { min-height: calc(100svh - 6rem); padding: 0.75rem 1.1rem 3rem 0.9rem; }
+  .wl-sub { margin-bottom: 1.25rem; }
+  .wl-card { padding: 1.75rem 1.1rem 1.25rem; }
+  .wl-count { margin-bottom: 1rem; }
+  .wl-actions .btn { min-height: 48px; }
+
+  /* postcard: address side on top, message underneath at a readable size */
+  .postcard { grid-template-columns: minmax(0, 1fr); aspect-ratio: auto; }
+  .pc-right { order: -1; min-height: 160px; border-left: 0; border-bottom: 2px dashed rgba(17, 17, 17, 0.3); }
+  .pc-address { left: 1rem; right: 42%; bottom: 0.75rem; }
+  .pc-address p { font-size: 0.8rem; line-height: 1.7; }
+  .pc-msg { padding: 1rem 1.1rem; font-size: 0.95rem; line-height: 1.7; }
+  .pc-hello { font-size: 1.05rem; }
+  .pc-small { font-size: 0.85rem; }
+}
+
+.postcard-scene { scroll-margin-top: 6rem; } /* stay clear of the Back button */

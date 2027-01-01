@@ -833,7 +833,7 @@ const GT = (() => {
   const section = document.getElementById("faq");
   const scroller = document.getElementById("faq-scroll");
   const stack = document.getElementById("mail-stack");
-  if (!section || !scroller || !stack || GT.reduce) return;
+  if (!section || !scroller || !stack) return;
 
   const cards = [...stack.querySelectorAll(".mail")];
   const n = cards.length;
@@ -842,7 +842,9 @@ const GT = (() => {
   const dotsWrap = document.getElementById("faq-dots");
   const tilt = [-2.2, 1.6, -1.2, 2, -1.8, 1.2, -1.6, 2.1, -0.9, 1.4];
 
-  section.classList.add("faq-stack");
+  // card stack on roomy screens, accordion on phones and short (landscape) screens
+  const compact = window.matchMedia("(max-width: 820px), (max-height: 560px)");
+  let deck = false;
   scroller.style.setProperty("--n", n);
 
   // Build clickable chapter ticks
@@ -875,7 +877,6 @@ const GT = (() => {
     });
     stack.style.height = `${Math.ceil(tallest) + 8}px`;
   }
-  fit();
   let lastTop = -1;
 
   function render(f, vel) {
@@ -916,17 +917,64 @@ const GT = (() => {
   }
 
   GT.onTick(({ vh, vel }) => {
+    if (!deck) return;
     const top = GT.smoothedRectTop(scroller);
     const range = scroller.offsetHeight - vh;
     const p = range > 0 ? GT.clamp(-top / range) : 0;
     render(p * (n - 1), vel);
   });
 
+  function setAccordion(on) {
+    section.classList.toggle("faq-acc", on);
+    cards.forEach((card, i) => {
+      const h = card.querySelector("h3");
+      const p = card.querySelector("p");
+      const question = h.textContent.trim();
+      h.textContent = question;
+      p.hidden = false;
+      if (!on) return;
+
+      p.id = `faq-answer-${i + 1}`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "faq-q";
+      btn.textContent = question;
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", p.id);
+      btn.addEventListener("click", () => {
+        p.hidden = !p.hidden;
+        btn.setAttribute("aria-expanded", String(!p.hidden));
+        window.dispatchEvent(new Event("resize")); // page height changed
+      });
+      h.textContent = "";
+      h.append(btn);
+      p.hidden = true;
+    });
+  }
+
+  function setMode() {
+    deck = !compact.matches && !GT.reduce;
+    section.classList.toggle("faq-stack", deck);
+    // clear anything the deck left on the cards
+    stack.style.height = "";
+    lastTop = -1;
+    cards.forEach((el) => {
+      el.removeAttribute("style");
+      el.classList.remove("is-top");
+      el.querySelectorAll("a").forEach((a) => a.removeAttribute("tabindex"));
+    });
+    setAccordion(compact.matches);
+    if (deck) fit();
+    GT.wake();
+  }
+  setMode();
+  compact.addEventListener("change", setMode);
+
   window.addEventListener("resize", () => {
-    fit();
+    if (deck) fit();
     GT.wake();
   });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); GT.wake(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (deck) fit(); GT.wake(); });
 })();
 
 // ---------- Founding player card: 3D tilt + spring flip ----------

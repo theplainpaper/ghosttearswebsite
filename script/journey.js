@@ -18,6 +18,15 @@
     });
   });
 
+  // touch screens can't hover, so a tap replays the card's drawing
+  if (!reduce && matchMedia("(hover: none)").matches) {
+    panels.forEach((p) => p.addEventListener("click", () => {
+      p.classList.remove("is-replay");
+      void p.offsetWidth;
+      p.classList.add("is-replay");
+    }));
+  }
+
   grid.classList.add("journey");
   if (!reduce) grid.classList.add("is-live");
   grid.insertAdjacentHTML("afterbegin", `
@@ -42,17 +51,18 @@
   const size = grid.querySelector(".marker-size");
   const marker = grid.querySelector(".marker");
   // stops = [y on the page, line length drawn by then]
-  let length = 0, stops = [], current = 0, frame = 0, narrow = false;
+  let length = 0, stops = [], current = 0, frame = 0, narrow = false, phone = false;
 
   function build() {
     const W = grid.clientWidth, H = grid.clientHeight;
     narrow = matchMedia("(max-width: 820px)").matches;
-    const points = [[narrow ? 30 : W * 0.5, 0]];
+    phone = matchMedia("(max-width: 600px)").matches;
+    const points = [[phone ? 16 : narrow ? 30 : W * 0.5, 0]];
     panels.forEach((p, i) => {
-      const x = narrow ? (i % 2 ? 44 : 16) : W * (i % 2 ? 0.2 : 0.8);
+      const x = phone ? (i % 2 ? 22 : 10) : narrow ? (i % 2 ? 44 : 16) : W * (i % 2 ? 0.2 : 0.8);
       points.push([x, p.offsetTop + p.offsetHeight / 2]);
     });
-    points.push([narrow ? 30 : W * 0.5, H - 40]);
+    points.push([phone ? 16 : narrow ? 30 : W * 0.5, H - 40]);
 
     let d = `M${points[0]}`;
     stops = [[0, 0]];
@@ -61,7 +71,7 @@
       const my = (ay + by) / 2;
       if (i === 3) { // the loop, halfway between cards 2 and 3
         const mx = (ax + bx) / 2, s = bx > ax ? 1 : -1;
-        const k = narrow ? 36 : 80, h = narrow ? 60 : 100;
+        const k = phone ? 12 : narrow ? 36 : 80, h = phone ? 36 : narrow ? 60 : 100;
         d += ` C${ax},${my} ${mx - s * k},${my} ${mx},${my}`;
         d += ` C${mx + s * k},${my} ${mx + s * k},${my - h} ${mx},${my - h}`;
         d += ` C${mx - s * k},${my - h} ${mx - s * k},${my} ${mx},${my}`;
@@ -77,8 +87,8 @@
     const [ex, ey] = points[points.length - 1];
     dot.setAttribute("cx", ex);
     dot.setAttribute("cy", ey);
-    dot.setAttribute("r", narrow ? 14 : 24);
-    size.setAttribute("transform", `scale(${narrow ? 12 / 28 : 1})`);
+    dot.setAttribute("r", phone ? 9 : narrow ? 14 : 24);
+    size.setAttribute("transform", `scale(${phone ? 9 / 28 : narrow ? 12 / 28 : 1})`);
     queue();
   }
 

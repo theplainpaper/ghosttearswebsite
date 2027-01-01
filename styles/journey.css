@@ -33,3 +33,13 @@
   .route .ink-line { stroke-width: 12; }
   .journey.is-live .panel.panel:not(.is-on) { translate: 40px 24px; rotate: 3deg; }
 }
+
+/* Phones: slimmer route, tighter stack, calmer entrance */
+@media (max-width: 600px) {
+  .journey.gameplay-grid { gap: 3rem; padding: 1.5rem 0 4rem 34px; }
+  .journey .panel.panel { padding: 1rem 1rem 1.25rem; }
+  .journey .panel-art { width: min(100%, 230px); margin-bottom: 0.5rem; }
+  .route .ink-line { stroke-width: 8; }
+  .journey.is-live .panel.panel:not(.is-on) { translate: 0 20px; rotate: 0deg; scale: 1; }
+  .journey.is-live .panel:not(.is-on) .word { translate: none; rotate: none; }
+}

@@ -600,6 +600,11 @@ html.loading { overflow: hidden; }
   will-change: transform, opacity;
   transition: box-shadow 0.25s ease;
 }
+.hero-art .tile[data-slot="0"] { left: 6%; top: 6%; }
+.hero-art .tile[data-slot="1"] { right: 6%; top: 2%; }
+.hero-art .tile[data-slot="2"] { left: -2%; top: 52%; }
+.hero-art .tile[data-slot="3"] { right: -2%; top: 50%; }
+.hero-art .tile[data-slot="4"] { left: 14%; bottom: 0; }
 .tile.is-bridged { opacity: 0 !important; }
 /* Candy colours: each tile keeps its colour when it swaps places */
 .hero-art .tile:nth-of-type(2n) { background: var(--wash-blue); }

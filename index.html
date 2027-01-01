@@ -65,12 +65,13 @@
         <div class="nav-pill">
             <span class="nav-indicator" aria-hidden="true"></span>
 
-            <ul class="nav-links">
+            <ul class="nav-links" id="nav-menu">
             <li><a href="#scope" class="nav-link">Scope</a></li>
             <li><a href="#gameplay" class="nav-link">Gameplay</a></li>
             <li><a href="#faq" class="nav-link">FAQ</a></li>
             </ul>
             <a href="templates/waitlist.html" class="nav-cta magnetic">Waitlist</a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><span></span></button>
         </div>
         </nav>
     </header>
@@ -120,11 +121,11 @@
 
       <div class="hero-inner" data-depth="0.46">
         <div class="hero-art hero-item" style="--i:0" data-depth="0.16" data-mouse="16">
-          <span class="tile" data-slot="0" data-mouse="28" data-depth="0.12" style="--r:-10deg;--d:0s;left:6%;top:6%" aria-hidden="true">G</span>
-          <span class="tile" data-slot="1" data-mouse="34" data-depth="0.22" style="--r:8deg;--d:0.8s;right:6%;top:2%" aria-hidden="true">H</span>
-          <span class="tile" data-slot="2" data-mouse="24" data-depth="0.08" style="--r:6deg;--d:1.6s;left:-2%;top:52%" aria-hidden="true">O</span>
-          <span class="tile" data-slot="3" data-mouse="38" data-depth="0.26" style="--r:-7deg;--d:2.4s;right:-2%;top:50%" aria-hidden="true">S</span>
-          <span class="tile" data-slot="4" data-mouse="32" data-depth="0.18" style="--r:12deg;--d:3.2s;left:14%;bottom:0" aria-hidden="true">T</span>
+          <span class="tile" data-slot="0" data-mouse="28" data-depth="0.12" style="--r:-10deg;--d:0s" aria-hidden="true">G</span>
+          <span class="tile" data-slot="1" data-mouse="34" data-depth="0.22" style="--r:8deg;--d:0.8s" aria-hidden="true">H</span>
+          <span class="tile" data-slot="2" data-mouse="24" data-depth="0.08" style="--r:6deg;--d:1.6s" aria-hidden="true">O</span>
+          <span class="tile" data-slot="3" data-mouse="38" data-depth="0.26" style="--r:-7deg;--d:2.4s" aria-hidden="true">S</span>
+          <span class="tile" data-slot="4" data-mouse="32" data-depth="0.18" style="--r:12deg;--d:3.2s" aria-hidden="true">T</span>
           <svg id="hero-ghost" class="sketch still" viewBox="40 14 120 160" aria-hidden="true" focusable="false">
             <path class="draw fill" d="M50 160 L50 84 C50 46 75 24 100 24 C125 24 150 46 150 84 L150 160 L132 144 L116 160 L100 144 L84 160 L68 144 Z" pathLength="1"/>
             <g id="hero-eyes" class="eyes">
@@ -448,6 +449,7 @@
         <p class="footer-note">&copy; 2026 Ghosttears</p>
       </div>
     </footer>
+    <script src="script/nav.js" defer></script>
     <script src="script/main.js" defer></script>
     <script src="script/journey.js" defer></script>
 </body>
